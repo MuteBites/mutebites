@@ -801,7 +801,7 @@ MuteBites. Add one by adding its name to `PARTNERS` (matched **by name**);
 everything below follows. Menu = a normal restaurant row (FoodHub's menu and
 photos), kept on Restaurants & menus, switched on / off **only by its own
 Kitchen switch** — no delivery batch, no "we're open" push, campus Closed
-leaves it alone (`setOrderingMode` skips `PARTNER_NAMES`); left out of
+turns it off too, like every restaurant (1 Dec 2026); left out of
 Delivery and Offers; no MuteBites offers or deals. **Always FoodHub's dark
 theme** (`foodhub dark` classes: pine + gold tokens and Baloo 2 headings in
 `globals.css`) on its menu page, cart sheet, Orders card and tracking page;

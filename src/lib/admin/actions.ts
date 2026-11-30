@@ -1,6 +1,6 @@
 "use server";
 
-import { isPartnerRestaurant, PARTNER_NAMES, SPECIAL_PRICE } from "@/lib/partners";
+import { isPartnerRestaurant, SPECIAL_PRICE } from "@/lib/partners";
 import { DEALS } from "@/lib/deals";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
@@ -127,9 +127,7 @@ export async function setOrderingMode(mode: OrderingMode): Promise<OpenActionRes
     const { error: restaurantsError } = await supabase
       .from("restaurants")
       .update({ is_active: false })
-      .eq("is_active", true)
-      // Spice Magic keeps its own Kitchen switch (FoodHub's collab).
-      .not("name", "in", `(${PARTNER_NAMES.map((n) => `"${n}"`).join(",")})`);
+      .eq("is_active", true); // every restaurant, FoodHub's included (1 Dec 2026)
     if (restaurantsError) {
       revalidatePath("/admin");
       return { ok: false, error: "Ordering is closed, but turning the restaurants off failed. Please try again." };
