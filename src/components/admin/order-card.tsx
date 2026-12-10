@@ -189,7 +189,7 @@ export function WhatsAppButton({ order, compact = false }: { order: AdminOrder; 
   );
 }
 
-/** Confirm → Mark delivered, plus Cancel while still pending. Renders nothing once the order is finished. */
+/** Confirm → Mark delivered, plus Cancel while open. Renders nothing once the order is finished. */
 export function OrderActions({
   order,
   status,
@@ -207,9 +207,8 @@ export function OrderActions({
 
   const label = advanceLabel(status);
   const isFinalStep = status === "confirmed"; // → delivered
-  // Cancel only exists before confirmation — once an admin confirms with
-  // the restaurant, the only path forward is marking it delivered.
-  const cancellable = status === "pending";
+  // Cancel works on any open order, confirmed ones included (10 Dec 2026).
+  const cancellable = status === "pending" || status === "confirmed";
 
   function advance() {
     startAdvance(async () => {

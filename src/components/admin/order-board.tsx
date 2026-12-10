@@ -153,7 +153,7 @@ export function OrderBoard({
     tab === "new"
       ? "Swipe right to confirm, left to cancel"
       : tab === "confirmed"
-        ? "Swipe right once it's collected"
+        ? "Swipe right once it's collected, left to cancel"
         : "Delivered and cancelled today";
 
   return (
@@ -298,7 +298,7 @@ function BoardCard({
   onCancel: () => void;
 }) {
   const canAdvance = advanceLabel(status) !== null;
-  const canCancel = status === "pending";
+  const canCancel = status === "pending" || status === "confirmed";
   const toDelivered = status === "confirmed";
 
   const [dx, setDx] = useState(0);
@@ -455,6 +455,17 @@ function BoardCard({
           <span className="min-w-0 flex-1" />
           <CopyOrderButton order={order} />
           {status === "pending" && <WhatsAppButton order={order} compact />}
+          {canCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={busy}
+              aria-label={`Cancel order ${formatOrderNumber(order.dailyNumber)}`}
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive outline-none focus-visible:ring-3 focus-visible:ring-ring/80 disabled:opacity-70"
+            >
+              <X className="size-5" strokeWidth={2.5} />
+            </button>
+          )}
           {canAdvance && (
             <button
               type="button"

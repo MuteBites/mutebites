@@ -1561,8 +1561,8 @@ on `orders`).
   `out_for_delivery` stay valid enum values but nothing in the app sets
   them; delivery timing runs on fixed ETA slots, not admin clicks) — plus
   a side-path to `cancelled` from any non-terminal status (the order card
-  only offers **Cancel order** while it's `pending` — once confirmed with
-  the restaurant, the way forward is Mark delivered), each one
+  offers **Cancel order** while it's `pending` or `confirmed` — a red ✕ on
+  the board card, swipe left, or the detail page; since 10 Dec 2026), each one
   compare-and-swapped on the status the admin's screen showed, so a stale
   screen or two admins clicking at once can't skip a step or act on a
   status that's already changed. Also `daily_number` (`not null int`) —
