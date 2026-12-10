@@ -33,6 +33,8 @@ export const RESTAURANT_COVER_PHOTOS: Record<string, string> = {
   "Ramana Fast Food": `${BASE}/covers/mutebites-chinese-v2.jpg`,
   "Waffle Pops": `${BASE}/covers/waffle-pops.jpg`,
   "Spice Magic": `${BASE}/covers/spice-magic.jpg`,
+  // Made in Google Flow (Nano Banana 3) from its sign, 10 Dec 2026.
+  "Al Madhina Fast Food": `${BASE}/covers/al-madhina-fast-food.webp`,
 };
 
 const BHEEMASENA = `${BASE}/Bheemasena`;
