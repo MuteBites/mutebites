@@ -1509,6 +1509,10 @@ Order displays read `order_item_addons(addon_name)` — the ticket lists
 "+ Ice cream" under the dish, and admin `itemLine()` writes
 "Nutella Pop + Ice cream - 1" (card, WhatsApp, copy, CSV). "Your usual"
 skips orders that had extras.
+[`supabase/migrations/20261210000000_seed_al_madhina_fast_food.sql`](supabase/migrations/20261210000000_seed_al_madhina_fast_food.sql)
+(data only — **Al Madhina Fast Food**: Starters (14), Veg Items (3), Egg
+Items (5), Chicken Items (6), from its printed menu, "Liteweight" kept as
+printed; created switched off).
 Migrations are applied by hand in the Supabase SQL editor (no CLI setup).
 
 All orders are handed over at **VIT-AP Main Gate** — there is no room
