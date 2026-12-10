@@ -34,7 +34,7 @@ export const RESTAURANT_COVER_PHOTOS: Record<string, string> = {
   "Waffle Pops": `${BASE}/covers/waffle-pops.jpg`,
   "Spice Magic": `${BASE}/covers/spice-magic.jpg`,
   // Made in Google Flow (Nano Banana 3) from its sign, 10 Dec 2026.
-  "Al Madhina Fast Food": `${BASE}/covers/al-madhina-fast-food.webp`,
+  "Al Madhina Fast Food": `${BASE}/covers/al-madhina-fast-food-v2.webp`,
 };
 
 const BHEEMASENA = `${BASE}/Bheemasena`;
@@ -47,6 +47,8 @@ const SUGARCANE = `${BASE}/MuteBites Sugarcane Juice`;
 const WAFFLE_POPS = `${BASE}/Waffle Pops`;
 // FoodHub's own photos (the collab, 27 Nov 2026).
 const SPICE = `${BASE}/Spice Magic`;
+// Wikimedia Commons photos (credited on /terms), 10 Dec 2026.
+const MADHINA = `${BASE}/Al Madhina`;
 
 /** Restaurant name -> { dish name -> thumbnail photo }. */
 export const DISH_PHOTOS: Record<string, Record<string, string>> = {
@@ -185,6 +187,22 @@ export const DISH_PHOTOS: Record<string, Record<string, string>> = {
 
   // Free-licence Unsplash stock (the restaurant sent no photos) for a few
   // signature items only; everything else shows the placeholder by design.
+  // Starters: Wikimedia Commons photos (CC BY / BY-SA, credited on /terms).
+  "Al Madhina Fast Food": {
+    "Chicken 65": `${MADHINA}/chicken-65.webp`,
+    "Chicken Wings Dry (8 Pcs)": `${MADHINA}/chicken-wings-dry.webp`,
+    "Chicken Wings Fry (8 Pcs)": `${MADHINA}/chicken-wings-fry.webp`,
+    "Chicken Wings Liteweight (8 Pcs)": `${MADHINA}/chicken-wings-liteweight.webp`,
+    "Lollipop Fry (4 Pcs)": `${MADHINA}/lollipop-fry.webp`,
+    "Lollipop Liteweight (4 Pcs)": `${MADHINA}/lollipop-liteweight.webp`,
+    "Lollipop Dry (4 Pcs)": `${MADHINA}/lollipop-dry.webp`,
+    "Joint Fry (2 Pcs)": `${MADHINA}/joint-fry.webp`,
+    "Joint Dry (2 Pcs)": `${MADHINA}/joint-dry.webp`,
+    "Joint Liteweight (2 Pcs)": `${MADHINA}/joint-liteweight.webp`,
+    "Al-Madhina Special Chicken": `${MADHINA}/al-madhina-special-chicken.webp`,
+    "Kottimera Chicken": `${MADHINA}/kottimera-chicken.webp`,
+    "Chicken Roast Fry (8 Pcs)": `${MADHINA}/chicken-roast-fry.webp`,
+  },
   "Spice Magic": {
     "Chicken Dum Mini": `${SPICE}/chicken-dum-biryani.jpg`,
     "Chicken Fry Mini": `${SPICE}/chicken-fry-biryani.jpg`,

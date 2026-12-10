@@ -45,6 +45,51 @@ export default function TermsPage() {
         </a>
         , used under their free licences.
       </p>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
+        Al Madhina Fast Food&apos;s starter photos are from Wikimedia Commons, resized, under the
+        Creative Commons licences named:
+      </p>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+          <li>
+            Chicken 65: <a href="https://commons.wikimedia.org/wiki/File:Chicken_65_%28Dish%29.jpg" target="_blank" rel="noopener noreferrer" className="underline">Amiyashrivastava</a>, CC BY-SA 3.0
+          </li>
+          <li>
+            Chicken wings (dry): <a href="https://commons.wikimedia.org/wiki/File:Bankrueed_fried_chicken_wings.jpg" target="_blank" rel="noopener noreferrer" className="underline">Vee Satayamas</a>, CC BY 4.0
+          </li>
+          <li>
+            Chicken wings (fry): <a href="https://commons.wikimedia.org/wiki/File:Fried_Chicken_Wings_%2854282490120%29.jpg" target="_blank" rel="noopener noreferrer" className="underline">Choo Yut Shing</a>, CC BY 2.0
+          </li>
+          <li>
+            Chicken wings (liteweight): <a href="https://commons.wikimedia.org/wiki/File:Thai_caramel_wings_with_garlic.jpg" target="_blank" rel="noopener noreferrer" className="underline">T.Tseng</a>, CC BY 2.0
+          </li>
+          <li>
+            Lollipop (fry): <a href="https://commons.wikimedia.org/wiki/File:Chicken_lollipop_in_Goa.jpg" target="_blank" rel="noopener noreferrer" className="underline">Peiling Tan</a>, CC BY 2.0
+          </li>
+          <li>
+            Lollipop (liteweight): <a href="https://commons.wikimedia.org/wiki/File:Chicken_Lollipop_Gulshan.jpg" target="_blank" rel="noopener noreferrer" className="underline">Sablepaw</a>, CC BY-SA 4.0
+          </li>
+          <li>
+            Lollipop (dry): <a href="https://commons.wikimedia.org/wiki/File:Chicken_Lollipop.jpg" target="_blank" rel="noopener noreferrer" className="underline">Ramesh NG</a>, CC BY-SA 2.0
+          </li>
+          <li>
+            Joint (fry): <a href="https://commons.wikimedia.org/wiki/File:Fried_Chicken_Leg_Piece.jpg" target="_blank" rel="noopener noreferrer" className="underline">Dreamsinfotech</a>, CC BY-SA 4.0
+          </li>
+          <li>
+            Joint (dry): <a href="https://commons.wikimedia.org/wiki/File:Chicken_drumsticks_fry.jpg" target="_blank" rel="noopener noreferrer" className="underline">Radhika41</a>, CC BY-SA 4.0
+          </li>
+          <li>
+            Joint (liteweight): <a href="https://commons.wikimedia.org/wiki/File:Coriander_Chicken_Curry_%2815914737625%29.jpg" target="_blank" rel="noopener noreferrer" className="underline">Yummy O Yummy</a>, CC BY 2.0
+          </li>
+          <li>
+            Al-Madhina Special Chicken: <a href="https://commons.wikimedia.org/wiki/File:Chicken_65%2C_Kerala.jpg" target="_blank" rel="noopener noreferrer" className="underline">Vis M</a>, CC BY-SA 4.0
+          </li>
+          <li>
+            Kottimera Chicken: <a href="https://commons.wikimedia.org/wiki/File:Coriander_Fried_Chicken.jpg" target="_blank" rel="noopener noreferrer" className="underline">Saakshi Salgaonker</a>, CC BY-SA 4.0
+          </li>
+          <li>
+            Chicken Roast Fry: <a href="https://commons.wikimedia.org/wiki/File:Crispy_Curry_Leaf_and_Roasted_Garlic_Fried_Chicken_Dish.jpg" target="_blank" rel="noopener noreferrer" className="underline">Compassfoodie</a>, CC BY-SA 4.0
+          </li>
+      </ul>
 
       <Link
         href="/"

@@ -1512,11 +1512,14 @@ skips orders that had extras.
 [`supabase/migrations/20261210000000_seed_al_madhina_fast_food.sql`](supabase/migrations/20261210000000_seed_al_madhina_fast_food.sql)
 (data only — **Al Madhina Fast Food**: Starters (14), Veg Items (3), Egg
 Items (5), Chicken Items (6), from its printed menu, "Liteweight" kept as
-printed; created switched off). Its cover is `covers/al-madhina-fast-food.webp`
+printed; created switched off). Its cover is `covers/al-madhina-fast-food-v2.webp` (Gemini sparkle painted out)
 (made in Flow with Nano Banana 3 from its sign, "Fast Food" in place of
 "Biryani House"), and [`20261210010000_al_madhina_photos_from_boss_kitchen.sql`](supabase/migrations/20261210010000_al_madhina_photos_from_boss_kitchen.sql)
 gives 15 of its dishes the removed Boss Kitchen's uploaded photos — the
 **same Storage files**, so changing one there deletes Boss Kitchen's copy.
+Its 13 other starters use Wikimedia Commons photos in
+`public/MuteBites/Al Madhina/` (CC BY / BY-SA — each credited by name on
+`/terms`; keep that list in step if one is swapped).
 Migrations are applied by hand in the Supabase SQL editor (no CLI setup).
 
 All orders are handed over at **VIT-AP Main Gate** — there is no room
