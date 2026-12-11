@@ -409,3 +409,58 @@ export const getOrder = cache(async function getOrder(
     promisedAt: data.promised_at,
   };
 });
+
+/** An order still on its way, for Home's live order pill (11 Dec 2026). */
+export type LiveOrder = {
+  id: string;
+  status: OrderStatus;
+  dailyNumber: number;
+  createdAt: string;
+  promisedAt: string | null;
+  batchId: string | null;
+  restaurantId: string;
+  restaurantName: string;
+  dishNames: string[];
+};
+
+/**
+ * The student's orders still on their way, newest first — only ones placed
+ * in the last 24 hours, so an old order nobody closed never sits on Home.
+ * A failed read just means no pill.
+ */
+export async function getLiveOrders(userId: string): Promise<LiveOrder[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("orders")
+    .select("id, status, daily_number, created_at, promised_at, batch_id, restaurant_id, restaurants(name), order_items(dish_name)")
+    .eq("user_id", userId)
+    .in("status", ACTIVE_STATUSES)
+    .gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
+    .order("created_at", { ascending: false })
+    .limit(5)
+    .returns<
+      {
+        id: string;
+        status: OrderStatus;
+        daily_number: number;
+        created_at: string;
+        promised_at: string | null;
+        batch_id: string | null;
+        restaurant_id: string;
+        restaurants: { name: string } | null;
+        order_items: { dish_name: string }[];
+      }[]
+    >();
+  if (error) return [];
+  return (data ?? []).map((o) => ({
+    id: o.id,
+    status: o.status,
+    dailyNumber: o.daily_number,
+    createdAt: o.created_at,
+    promisedAt: o.promised_at,
+    batchId: o.batch_id,
+    restaurantId: o.restaurant_id,
+    restaurantName: o.restaurants?.name ?? "Restaurant",
+    dishNames: o.order_items.map((i) => i.dish_name),
+  }));
+}

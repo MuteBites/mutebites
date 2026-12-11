@@ -9,7 +9,8 @@ import { getRestaurantMenuStats, getRestaurants, getSearchableDishes } from "@/l
 import { getOrderingState } from "@/lib/data/settings";
 import { getDishOrderCounts, getTrendingDishes } from "@/lib/data/trending";
 import { getUsualCart } from "@/lib/data/usual";
-import { getRatePromptOrder } from "@/lib/data/orders";
+import { getLiveOrders, getRatePromptOrder } from "@/lib/data/orders";
+import { LiveOrderPill } from "@/components/home/live-order-pill";
 import { RatePrompt } from "@/components/home/rate-prompt";
 import { getTimeOfDayIST } from "@/lib/date";
 import { getTodaysBatches } from "@/lib/data/delivery";
@@ -56,6 +57,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     placedOrder,
     liked,
     offers,
+    liveOrders,
   ] = await Promise.all([
     restaurantsPromise,
     menuStatsPromise,
@@ -69,7 +71,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     hasPlacedOrder(profile.id),
     getLikedDishes(profile.id),
     getOffers(),
+    getLiveOrders(profile.id),
   ]);
+  const batches = await deliveryPromise;
   // Spice Magic's today-only ₹170 offer, while it's on (28 Nov 2026).
   const specialOn = await getSpecialPriceOn();
   const spiceMagic = restaurants.find((r) => r.name === SPECIAL_PRICE.restaurant && r.is_active);
@@ -83,7 +87,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       <SignInWelcomeToast justSignedIn={signedIn === "1"} />
       {ratePrompt && <RatePrompt order={ratePrompt} />}
       <TasteSheetHost taste={taste} initials={initials} fromHearts={fromHearts} />
-      {placedOrder && answeredCount(taste) < 3 && <FinishProfileNudge taste={taste} />}
+      {/* The live order pill holds that spot while an order is on its way. */}
+      {placedOrder && answeredCount(taste) < 3 && liveOrders.length === 0 && <FinishProfileNudge taste={taste} />}
       <ViewTransition {...NAV_TRANSITION}>
         <ViewTransition {...REVEAL_ENTER}>
           <HomeHeader fullName={profile.full_name} timeOfDay={timeOfDay} avatar={taste.avatar} />
@@ -111,12 +116,19 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             trendingDishes={trendingDishes}
             slot={promoDelivery(
               restaurants.filter((r) => r.is_active).map((r) => r.id),
-              await deliveryPromise,
+              batches,
             )}
             cravings={cravingOrder(taste, fromHearts)}
           />
         </ViewTransition>
       </ViewTransition>
+      {liveOrders.length > 0 && (
+        <LiveOrderPill
+          userId={profile.id}
+          orders={liveOrders}
+          batches={liveOrders.flatMap((o) => batches[o.restaurantId] ?? []).filter((b, i, all) => all.indexOf(b) === i)}
+        />
+      )}
       <CartBar profilePhone={profile.phone} orderingEnabled={orderingEnabled} closedNote={ordering.headline} spiceLevel={taste.spiceLevel} offers={offers} hasTabBar />
     </main>
   );

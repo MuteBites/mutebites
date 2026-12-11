@@ -403,6 +403,17 @@ Food delivery site for VIT-AP University students.
   card's cover loads at high priority). **Campus Closed turns every
   restaurant off**, so while none is on, tiles / filters / favourites
   browse every menu (`includeClosed`) instead of coming up empty.
+  **Live order pill** (11 Dec 2026, `LiveOrderPill`,
+  `src/components/home/live-order-pill.tsx`; `getLiveOrders()` in
+  `src/lib/data/orders.ts` — open orders from the last 24 hours): while an
+  order is on its way, a lit hero pill floats above the tab bar — dish
+  photo with a green "live" dot, "Order #12 · Confirmed", the delivery line
+  (`orderPromise()` with that day's batch), a "Track" pill → the ticket
+  (two or more → "N orders on the way", "View" → `/orders`). Follows the
+  student's orders over Realtime (`user_id` filter: status, Late +N moves);
+  a delivered / cancelled one says so for 6 s, then goes. It steps aside
+  while the cart bar holds that spot, and the "Finish your profile" nudge
+  doesn't show while it's up.
 - **WhatsApp group** (`WHATSAPP_GROUP_URL` in `src/lib/support.ts`, added
   15 Oct 2026; `src/components/channel/`, ported from College Bites'
   channel): a **group** invite by the client's choice, not a channel —
