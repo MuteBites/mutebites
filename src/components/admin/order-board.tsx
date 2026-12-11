@@ -455,7 +455,8 @@ function BoardCard({
           <span className="min-w-0 flex-1" />
           <CopyOrderButton order={order} />
           {status === "pending" && <WhatsAppButton order={order} compact />}
-          {canCancel && (
+          {/* New cards are full already (Copy, WhatsApp, tick) — cancel those by swiping left. */}
+          {status === "confirmed" && (
             <button
               type="button"
               onClick={onCancel}
