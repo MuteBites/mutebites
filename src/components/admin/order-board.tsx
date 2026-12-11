@@ -467,7 +467,8 @@ function BoardCard({
               <X className="size-5" strokeWidth={2.5} />
             </button>
           )}
-          {canAdvance && (
+          {/* New cards: no tick — swipe right confirms (fewer buttons, by the client's call). */}
+          {canAdvance && status !== "pending" && (
             <button
               type="button"
               onClick={onAdvance}
