@@ -5,13 +5,20 @@
  * on the server: MascotClip picks on the device after mount.
  *
  * Rules:
- * - Each spot has its own pool (manifest `spots`); a random one plays,
- *   never the same one twice in a row on this device (localStorage).
- * - While a festival's window is on (IST) and it has media, it takes over
- *   every spot. Window = 3 days before to 3 days after the date, except
+ * - Each spot has its own pool (manifest `spots`). A tile plays a
+ *   playlist, not one clip forever: each video loops 2–3 times, a picture
+ *   set shows each picture once, then it cross-fades to the next item.
+ *   Shuffled, never the same item twice in a row, and the first one is
+ *   never the one this device saw last at that spot (localStorage).
+ * - While a festival's window is on (IST) and it has media, every spot
+ *   MIXES it in: all of the festival's entries (every manifest entry whose
+ *   `festival` is its key — there can be several) alternate with the
+ *   spot's everyday pool, festive first, so about every other item is
+ *   festive. Window = 3 days before to 3 days after the date, except
  *   Christmas (16–26 Dec) and New Year (29 Dec – 2 Jan), set by hand below.
- * - Overlapping windows: a major festival beats a minor one, then the date
- *   closest to today wins.
+ * - Overlapping windows: every festival that's on joins the festive half,
+ *   ranked major before minor, then the date closest to today; the top one
+ *   leads (the playlist's first festive item is from it).
  * - Major festivals get video clips; minor ones get still pictures
  *   (manifest kind "images", shown as a slow cross-fade). A festival with
  *   no entry in the manifest yet simply doesn't show — attach one by adding
@@ -142,10 +149,12 @@ function todayIST(now: Date): number {
   return Math.floor((now.getTime() + 5.5 * 3_600_000) / DAY_MS);
 }
 
-/** The festival on now (IST) that has media, if any — majors first, then the nearest date. */
-export function activeFestival(now: Date): { festival: Festival; media: MascotMedia[] } | null {
+export type LiveFestival = { festival: Festival; media: MascotMedia[] };
+
+/** Every festival on now (IST) that has media — majors first, then the nearest date. */
+export function festivalsOn(now: Date): LiveFestival[] {
   const today = todayIST(now);
-  let best: { festival: Festival; media: MascotMedia[]; distance: number } | null = null;
+  const on: (LiveFestival & { distance: number })[] = [];
   for (const festival of FESTIVALS) {
     const date = dayNumber(festival.date);
     const from = festival.from ? dayNumber(festival.from) : date - WINDOW_DAYS;
@@ -153,32 +162,123 @@ export function activeFestival(now: Date): { festival: Festival; media: MascotMe
     if (today < from || today > to) continue;
     const media = MASCOT_MEDIA.filter((_, i) => ENTRIES[i].festival === festival.key);
     if (media.length === 0) continue;
-    const distance = Math.abs(today - date);
-    if (
-      !best ||
-      (festival.major && !best.festival.major) ||
-      (festival.major === best.festival.major && distance < best.distance)
-    ) {
-      best = { festival, media, distance };
-    }
+    // The calendar lists a festival once per year; never count one twice.
+    if (on.some((f) => f.festival.key === festival.key)) continue;
+    on.push({ festival, media, distance: Math.abs(today - date) });
   }
-  return best && { festival: best.festival, media: best.media };
+  on.sort((a, b) => Number(b.festival.major) - Number(a.festival.major) || a.distance - b.distance);
+  return on.map(({ festival, media }) => ({ festival, media }));
+}
+
+/** The leading festival on now (IST) that has media, if any. */
+export function activeFestival(now: Date): LiveFestival | null {
+  return festivalsOn(now)[0] ?? null;
 }
 
 /** Everyday pool for a spot (festival media never sits in a pool). */
 export function spotPool(spot: MascotSpot): MascotMedia[] {
-  return MASCOT_MEDIA.filter((_, i) => ENTRIES[i].spots.includes(spot));
+  return MASCOT_MEDIA.filter((_, i) => ENTRIES[i].spots.includes(spot) && !ENTRIES[i].festival);
+}
+
+type Random = () => number;
+
+function shuffle<T>(items: T[], random: Random): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 /**
- * What a spot shows now: the live festival's media if there is any, else a
- * random one from the spot's pool — never `lastKey` again when there's a
- * choice. Browser-only (random); call it after mount.
+ * A shuffled bag: every item once, then a fresh shuffle. `draw(avoid)`
+ * skips the `avoid` key when anything else is left (no immediate repeats);
+ * `prefer` picks from a subset first when it can.
  */
-export function pickMascot(spot: MascotSpot, now: Date, lastKey: string | null): MascotMedia | null {
-  const festive = activeFestival(now);
-  const pool = festive ? festive.media : spotPool(spot);
-  if (pool.length === 0) return null;
-  const choices = pool.length > 1 ? pool.filter((m) => m.key !== lastKey) : pool;
-  return choices[Math.floor(Math.random() * choices.length)];
+function bag(items: MascotMedia[], random: Random) {
+  let queue: MascotMedia[] = [];
+  return (avoid: string | null, prefer?: (m: MascotMedia) => boolean): MascotMedia => {
+    if (queue.length === 0) queue = shuffle(items, random);
+    const ok = (m: MascotMedia) => m.key !== avoid;
+    let i = prefer ? queue.findIndex((m) => ok(m) && prefer(m)) : -1;
+    if (i < 0) i = queue.findIndex(ok);
+    if (i < 0 && items.length > 1) {
+      // Only `avoid` is left: start the next round now.
+      queue = [...queue, ...shuffle(items, random)];
+      i = queue.findIndex(ok);
+    }
+    return queue.splice(Math.max(i, 0), 1)[0];
+  };
+}
+
+export type MascotPlaylist = {
+  /** How many different items it rotates through (1 = no rotation). */
+  size: number;
+  /** The festivals mixed in, leading one first. */
+  festivals: Festival[];
+  next(): MascotMedia;
+};
+
+/**
+ * What a spot plays now: an endless shuffled playlist of the spot's
+ * everyday pool, with the live festivals' media alternating in (festive,
+ * everyday, festive, …). Never the same item twice in a row, and the first
+ * is never `lastKey` when there's a choice. Browser-only (random); call it
+ * after mount. `random` is for tests.
+ */
+export function mascotPlaylist(
+  spot: MascotSpot,
+  now: Date,
+  lastKey: string | null,
+  random: Random = Math.random,
+): MascotPlaylist | null {
+  const live = festivalsOn(now);
+  const festive = live.flatMap((f) => f.media).filter((m, i, all) => all.findIndex((o) => o.key === m.key) === i);
+  const festiveKeys = new Set(festive.map((m) => m.key));
+  const everyday = spotPool(spot).filter((m) => !festiveKeys.has(m.key));
+  if (festive.length === 0 && everyday.length === 0) return null;
+
+  const leading = new Set((live[0]?.media ?? []).map((m) => m.key));
+  const drawFestive = bag(festive, random);
+  const drawEveryday = bag(everyday, random);
+  let prev = lastKey;
+  let step = 0;
+  let ledYet = false;
+  // Festive first — unless the only festive item is the one just seen.
+  if (festive.length === 1 && festive[0].key === lastKey && everyday.length > 0) step = 1;
+
+  return {
+    size: festive.length + everyday.length,
+    festivals: live.map((f) => f.festival),
+    next() {
+      const wantFestive = festive.length > 0 && (everyday.length === 0 || step % 2 === 0);
+      step++;
+      let media: MascotMedia;
+      if (wantFestive) {
+        media = drawFestive(prev, ledYet ? undefined : (m) => leading.has(m.key));
+        ledYet = true;
+      } else {
+        media = drawEveryday(prev);
+      }
+      prev = media.key;
+      return media;
+    },
+  };
+}
+
+/**
+ * The clock the festival logic uses. Dev-only override for checking a
+ * festival week: `?mascotDate=2026-12-24` acts as if today were that date
+ * (IST noon) — honoured outside production, or in production only with
+ * `mascotDebug` in the URL too. Anything else = the real now.
+ */
+export function mascotNow(search: string, production: boolean): Date {
+  const params = new URLSearchParams(search);
+  const ymd = params.get("mascotDate");
+  if (ymd && /^\d{4}-\d{2}-\d{2}$/.test(ymd) && (!production || params.has("mascotDebug"))) {
+    const date = new Date(`${ymd}T12:00:00+05:30`);
+    if (!Number.isNaN(date.getTime())) return date;
+  }
+  return new Date();
 }

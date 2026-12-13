@@ -125,3 +125,17 @@ export function getTimeOfDayIST(now: Date = new Date()): TimeOfDay {
   if (h >= 17 && h < 21) return "evening";
   return "night";
 }
+
+export type RideLight = "day" | "evening" | "night";
+
+/**
+ * The light over Plum's promo ride (PlumRide): evening 4–7 PM, night 7 PM –
+ * 5 AM IST, day otherwise. Its own buckets — the ride gets dark when the
+ * evening deliveries go out, earlier than the greeting's "Still up".
+ */
+export function getRideLightIST(now: Date = new Date()): RideLight {
+  const [h] = hourMinuteFmt.format(now).split(":").map(Number);
+  if (h >= 19 || h < 5) return "night";
+  if (h >= 16) return "evening";
+  return "day";
+}

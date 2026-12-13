@@ -182,7 +182,16 @@ Food delivery site for VIT-AP University students.
   layer is two tiles wide (`aspect-ratio`) and slides one tile. ~390 KB in
   all: `PlumSceneLive` (an IntersectionObserver) sets `data-seen` (only then
   do the images load) and `data-on` (every animation pauses off screen and
-  under the splash). Reduced motion: still, the sign parked mid-road. Plum's hero itself was lit up the same
+  under the splash). Reduced motion: still, the sign parked mid-road.
+  **Variants** (13 Dec 2026, CSS only over the same paintings, colours as
+  `--ride-*` properties in `plum-ride.css`): `PlumSceneLive` sets
+  `data-light` after mount by `getRideLightIST()` (`src/lib/date.ts`) —
+  evening 4–7 PM (warm tint, sun low), night 7 PM – 5 AM (indigo-plum tint
+  over sky + skyline, crescent moon, twinkling stars, lamp glows riding with
+  the roadside tile, stronger headlight) — and `data-rain` on ~1 load in 5
+  (slanted streaks, cool wash, puddle shine on the road). `?ride=night`,
+  `evening`, `day`, `rain` (comma-combine, e.g. `?ride=night,rain`) force
+  them. Plum's hero itself was lit up the same
   day (`--hero-a #69324f`, `--hero-glow` amber 22%, `--hero-bloom` rose
   52%, plus a soft white highlight top-left in `--hero-surface`;
   `--hero-danger` lightened to `#ffe9e4` to keep 4.5:1 on the chips).
@@ -367,19 +376,36 @@ Food delivery site for VIT-AP University students.
   `src/lib/mascot/clips.ts`: spots `home` (beside Home's time-of-day line),
   `about` (the About popup's hero strip), `orders-empty` (Orders' empty
   state, `EmptyState mascot=`), `tracking` (the order ticket's step card
-  corner) and `popups` (top of `CelebrationOverlay`); `pickMascot()` takes
-  a random one from the spot's pool, never the last one shown on that
-  device (`mutebites.mascot-last`). `FESTIVALS` (AP dates, 2026–28): a
-  festival with media takes over every spot from 3 days before to 3 days
-  after (Christmas 16–26 Dec, New Year 29 Dec – 2 Jan); majors beat
-  minors, then the nearest date. Majors get videos, minors still pictures
-  (a slow cross-fade), by the owner's list in `FESTIVALS`; Good Friday and
-  Muharram (Ashura) are never listed. `/mascot/*` is cached a day
-  (`next.config.ts`, stale-while-revalidate a week).
+  corner) and `popups` (top of `CelebrationOverlay`). **A tile rotates**
+  (13 Dec 2026, by the owner — one clip looping forever got stale):
+  `mascotPlaylist()` is an endless shuffled playlist of the spot's pool —
+  each video loops 2–3 times (native `loop`, wraps counted on
+  `timeupdate`, `loop` off for the last pass so `ended` fires), a picture
+  set shows each picture once 2.5 s apart, then the next item cross-fades
+  in (700 ms opacity); never the same item twice in a row, and the first is
+  never the last one shown at that spot on the device
+  (`mutebites.mascot-last`, written per item). `FESTIVALS` (AP dates,
+  2026–28): from 3 days before to 3 days after (Christmas 16–26 Dec, New
+  Year 29 Dec – 2 Jan) a festival with media is **mixed in**, not a
+  takeover — every manifest entry with that `festival` (there can be
+  several, e.g. `christmas-cocoa` + `christmas-sled`) alternates with the
+  spot's everyday clips, festive first, so about every other item is
+  festive; overlapping festivals all join, majors before minors then the
+  nearest date, the top one leading. Majors get videos, minors still
+  pictures, by the owner's list in `FESTIVALS`; Good Friday and Muharram
+  (Ashura) are never listed. Dev check: `?mascotDate=2026-12-24` makes the
+  festival logic use that date (`mascotNow()`) outside production, or in
+  production with `mascotDebug` also in the URL. `/mascot/*` is cached a
+  day (`next.config.ts`, stale-while-revalidate a week).
   `MascotClip` (`src/components/mascot/mascot-clip.tsx`): server renders
-  the empty ivory tile, picks after mount, mounts the video only near the
-  screen (`preload="none"`), plays only on screen with the tab visible and
-  the splash gone; reduced motion = the poster. The proxy matcher skips
+  the empty ivory tile, builds the playlist after mount, loads nothing
+  until the tile is near the screen (`preload="none"`; only the next
+  item's poster / first picture is fetched ahead), and never holds two
+  `<video>`s — the next item fades in as its poster over the finished
+  clip, its video mounts once the old one is gone. Plays and advances only
+  on screen with the tab visible and the splash gone; a clip that can't
+  play (Low Power Mode, failed load) holds its poster 5 s and moves on;
+  reduced motion = one poster, no rotation. The proxy matcher skips
   `/mascot/` and media extensions, so a clip never costs a function call.
 - **Bottom bar** (`TabBar`, `src/components/nav/tab-bar.tsx`, redesign 14
   Oct 2026): mounted once in the **root layout**, not per page, so it stays

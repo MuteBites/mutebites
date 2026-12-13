@@ -13,7 +13,38 @@ import "./plum-ride.css";
  * delivery time. Sources in docs/art/plum-promo/new/ride/. Each layer is two
  * tiles wide and slides exactly one tile, so the loop never jumps. Paused
  * off screen / under the splash ([data-on]); reduced motion = still.
+ *
+ * Variants (13 Dec 2026, CSS only over the same paintings): PlumSceneLive
+ * sets `data-light` (day / evening / night by the IST hour) and, on about
+ * one load in five, `data-rain`. Evening tints the sky warmer with the sun
+ * low; night turns it indigo-plum with stars and a moon, and lights the
+ * lamps and headlight brighter; rain adds slanted streaks, a cool wash and
+ * puddle shine on the road. `?ride=night,rain` etc. forces them.
  */
+
+/* Stars: [left %, top %, size px, delay s] — kept above the skyline and
+   right of the copy. */
+const STARS = [
+  [44, 9, 2, 0],
+  [51, 22, 1.5, 1.3],
+  [57, 5, 1.5, 2.1],
+  [68, 16, 2, 0.6],
+  [74, 6, 1.5, 1.8],
+  [80, 21, 1.5, 2.6],
+  [86, 10, 2, 0.9],
+  [93, 18, 1.5, 1.5],
+  [97, 4, 1.5, 2.9],
+] as const;
+
+/* Rain: 28 streaks, spread by fixed steps (the same on server and client) so
+   even a still frame (reduced motion) reads as rain. */
+const DROPS = Array.from({ length: 28 }, (_, i) => ({
+  x: ((i * 37) % 100) + 1.5,
+  y: (i * 61) % 90,
+  dur: 0.55 + ((i * 7) % 5) * 0.04,
+  d: ((i * 13) % 20) * 0.03,
+}));
+
 export function PlumRide({ time }: { time: string }) {
   return (
     <div aria-hidden="true" className="ride-scene absolute inset-0">
@@ -21,6 +52,17 @@ export function PlumRide({ time }: { time: string }) {
       <span className="ride-layer ride-sky" />
       <span className="ride-sun" />
       <span className="ride-layer ride-skyline" />
+      {/* Evening / night / rain light over the sky and skyline only. */}
+      <span className="ride-tint" />
+      <span className="ride-stars">
+        {STARS.map(([x, y, s, d]) => (
+          <i
+            key={`${x}-${y}`}
+            style={{ left: `${x}%`, top: `${y}%`, width: s, height: s, "--d": `${d}s` } as CSSProperties}
+          />
+        ))}
+      </span>
+      <span className="ride-moon" />
       <span className="ride-layer ride-roadside" />
 
       {/* The sign rides past on the roadside, behind the mascot. */}
@@ -32,6 +74,8 @@ export function PlumRide({ time }: { time: string }) {
       </div>
 
       <span className="ride-road" />
+      <span className="ride-puddles" />
+      <span className="ride-wash" />
       {/* Keeps the copy on the left readable over whatever scrolls past. */}
       <span className="ride-scrim" />
 
@@ -47,6 +91,15 @@ export function PlumRide({ time }: { time: string }) {
           <span className="ride-sprite" />
         </span>
       </div>
+
+      <span className="ride-rain">
+        {DROPS.map(({ x, y, dur, d }) => (
+          <i
+            key={`${x}-${y}`}
+            style={{ left: `${x}%`, top: `${y}%`, "--dur": `${dur}s`, "--d": `${d}s` } as CSSProperties}
+          />
+        ))}
+      </span>
     </div>
   );
 }

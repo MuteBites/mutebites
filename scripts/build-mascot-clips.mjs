@@ -11,7 +11,8 @@
 // ffmpeg on PATH (libx264); pictures and posters go through sharp.
 //
 // video  -> <key>.mp4: a centred square crop (`crop` px, default the full
-//           height) scaled to 480 x 480, H.264 high, CRF 30, preset slow,
+//           height; `offsetX` px shifts it right, negative left) scaled
+//           to 480 x 480, H.264 high, CRF 30, preset slow,
 //           yuv420p, no audio, +faststart. If it comes out over 250 KB the
 //           CRF steps up (32, 34, 36) until it fits. Plus <key>.webp, the
 //           first frame as the poster.
@@ -53,12 +54,13 @@ function fresh(output, source) {
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(0)} KB`;
 
-function squareFilter(crop) {
+function squareFilter(crop, offsetX = 0) {
   const side = crop ? String(crop) : "ih";
-  return `crop=${side}:${side}:(iw-${side})/2:(ih-${side})/2,scale=${SIZE}:${SIZE}:flags=lanczos,setsar=1`;
+  const x = offsetX ? `(iw-${side})/2+(${offsetX})` : `(iw-${side})/2`;
+  return `crop=${side}:${side}:${x}:(ih-${side})/2,scale=${SIZE}:${SIZE}:flags=lanczos,setsar=1`;
 }
 
-function encodeVideo(source, output, crop) {
+function encodeVideo(source, output, crop, offsetX) {
   for (const crf of CRFS) {
     execFileSync(
       "ffmpeg",
@@ -66,7 +68,7 @@ function encodeVideo(source, output, crop) {
         "-v", "error", "-y",
         "-i", source,
         "-an",
-        "-vf", `${squareFilter(crop)},format=yuv420p`,
+        "-vf", `${squareFilter(crop, offsetX)},format=yuv420p`,
         "-c:v", "libx264",
         "-profile:v", "high",
         "-preset", "slow",
@@ -81,11 +83,11 @@ function encodeVideo(source, output, crop) {
   }
 }
 
-async function encodePoster(source, output, crop) {
+async function encodePoster(source, output, crop, offsetX) {
   // First frame as PNG on stdout, then sharp makes the small WebP.
   const png = execFileSync(
     "ffmpeg",
-    ["-v", "error", "-i", source, "-frames:v", "1", "-vf", squareFilter(crop), "-f", "image2pipe", "-c:v", "png", "-"],
+    ["-v", "error", "-i", source, "-frames:v", "1", "-vf", squareFilter(crop, offsetX), "-f", "image2pipe", "-c:v", "png", "-"],
     { maxBuffer: 64 * 1024 * 1024 },
   );
   await sharp(png).webp(WEBP).toFile(output);
@@ -113,10 +115,10 @@ for (const clip of clips) {
     }
     let note = "skipped (up to date)";
     if (!fresh(mp4, source)) {
-      const { crf } = encodeVideo(source, mp4, clip.crop);
+      const { crf } = encodeVideo(source, mp4, clip.crop, clip.offsetX);
       note = `crf ${crf}`;
     }
-    if (!fresh(poster, source)) await encodePoster(source, poster, clip.crop);
+    if (!fresh(poster, source)) await encodePoster(source, poster, clip.crop, clip.offsetX);
     const v = statSync(mp4).size;
     const p = statSync(poster).size;
     total += v + p;

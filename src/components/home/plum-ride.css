@@ -6,10 +6,60 @@
  * edges) are two tiles wide (aspect-ratio from the height) and slide by one
  * tile, so the loop never jumps. Colours here are the painting's own, the
  * same in light and dark, under the card's lit hero.
+ *
+ * Variants (PlumSceneLive sets them after mount): [data-light="evening"]
+ * warms the sky and drops the sun low; [data-light="night"] tints the sky
+ * and skyline indigo-plum, swaps the sun for a moon and twinkling stars and
+ * lights the lamps and headlight brighter; [data-rain] (any light) adds
+ * slanted streaks, a cool wash and puddle shine on the road. Day = the
+ * painting as it is. Every colour they use is a custom property below.
  */
 .ride-scene {
+  --ride-sun-core: #ffe6b8;
+  --ride-sun-mid: #f8b66e;
+  --ride-sun-edge: rgb(248 182 110 / 0%);
+  --ride-beam: rgb(255 232 180 / 50%);
+  --ride-none: linear-gradient(transparent, transparent);
+  /* Over the sky and skyline: one layer for the light, one for rain. */
+  --ride-tint-light: var(--ride-none);
+  --ride-tint-rain: var(--ride-none);
+  --ride-evening-tint:
+    radial-gradient(75% 100% at 76% 78%, rgb(255 132 60 / 48%), rgb(236 92 96 / 22%) 55%, transparent 82%),
+    linear-gradient(180deg, rgb(176 58 86 / 26%), transparent 65%);
+  --ride-evening-sun-core: #ffd8a0;
+  --ride-evening-sun-mid: #f5895a;
+  --ride-evening-sun-edge: rgb(245 137 90 / 0%);
+  --ride-night-tint: linear-gradient(
+    180deg,
+    rgb(18 14 54 / 80%),
+    rgb(34 22 72 / 66%) 45%,
+    rgb(52 24 68 / 46%)
+  );
+  --ride-night-beam: rgb(255 238 196 / 90%);
+  --ride-moon: #fff1d6;
+  --ride-moon-glow: rgb(255 236 200 / 65%);
+  --ride-star: #fff6e8;
+  --ride-star-glow: rgb(255 246 232 / 70%);
+  --ride-lamp: rgb(255 214 150 / 70%);
+  --ride-rain-tint: linear-gradient(180deg, rgb(112 122 152 / 30%), rgb(84 94 124 / 16%));
+  --ride-rain-wash: linear-gradient(180deg, rgb(92 104 132 / 22%), rgb(60 70 96 / 16%));
+  --ride-drop: rgb(222 232 255 / 42%);
+  --ride-puddle: rgb(214 226 255 / 50%);
   overflow: hidden;
   border-radius: inherit;
+}
+.ride-scene[data-light="evening"] {
+  --ride-tint-light: var(--ride-evening-tint);
+  --ride-sun-core: var(--ride-evening-sun-core);
+  --ride-sun-mid: var(--ride-evening-sun-mid);
+  --ride-sun-edge: var(--ride-evening-sun-edge);
+}
+.ride-scene[data-light="night"] {
+  --ride-tint-light: var(--ride-night-tint);
+  --ride-beam: var(--ride-night-beam);
+}
+.ride-scene[data-rain] {
+  --ride-tint-rain: var(--ride-rain-tint);
 }
 .ride-scene > *,
 .ride-rider > * {
@@ -44,7 +94,15 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, #ffe6b8, #f8b66e 55%, rgb(248 182 110 / 0%) 74%);
+  background: radial-gradient(closest-side, var(--ride-sun-core), var(--ride-sun-mid) 55%, var(--ride-sun-edge) 74%);
+}
+/* Evening: low and big, half behind the skyline. Night: the moon instead. */
+.ride-scene[data-light="evening"] .ride-sun {
+  top: 68%;
+  width: 40%;
+}
+.ride-scene[data-light="night"] .ride-sun {
+  display: none;
 }
 .ride-skyline {
   bottom: 12%;
@@ -53,6 +111,97 @@
 .ride-roadside {
   bottom: 11%;
   height: 56%;
+}
+
+/* ---- Light and weather ---- */
+.ride-tint {
+  inset: 0 0 11%;
+  background: var(--ride-tint-rain), var(--ride-tint-light);
+  opacity: 0;
+}
+.ride-scene[data-light] .ride-tint {
+  opacity: 1;
+}
+.ride-stars,
+.ride-moon,
+.ride-puddles,
+.ride-wash,
+.ride-rain {
+  display: none;
+}
+.ride-scene[data-light="night"] :is(.ride-stars, .ride-moon),
+.ride-scene[data-rain] :is(.ride-puddles, .ride-wash, .ride-rain) {
+  display: block;
+}
+.ride-stars {
+  inset: 0;
+}
+.ride-stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ride-star);
+  box-shadow: 0 0 4px var(--ride-star-glow);
+}
+/* A crescent: the disc with a bigger bite taken out of its upper right. */
+.ride-moon {
+  left: 60%;
+  top: 6%;
+  height: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 72% 32%, transparent 0 50%, var(--ride-moon) 52%);
+  filter: drop-shadow(0 0 6px var(--ride-moon-glow));
+}
+/* Night: a glow round each lamp head, in the roadside's own tile, so it
+   rides with it (heads measured from plum-ride-roadside.webp). */
+.ride-scene[data-light="night"][data-seen] .ride-roadside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(5.5% 16% at 2.7% 73.4%, var(--ride-lamp), transparent),
+    radial-gradient(5.5% 16% at 22.1% 79.4%, var(--ride-lamp), transparent),
+    radial-gradient(5.5% 16% at 36.7% 69.1%, var(--ride-lamp), transparent),
+    radial-gradient(5.5% 16% at 58.6% 79.2%, var(--ride-lamp), transparent),
+    radial-gradient(5.5% 16% at 78.4% 69.1%, var(--ride-lamp), transparent),
+    radial-gradient(5.5% 16% at 97.3% 73.5%, var(--ride-lamp), transparent);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+}
+.ride-scene[data-light="night"] .ride-beam {
+  width: 90%;
+}
+/* Rain: a cool wash under the scrim, puddles catching the light on the
+   road (two tiles wide, sliding with the dashes), and slanted streaks over
+   everything. The streaks fall down their tilted box, so they slant back
+   the way the rider comes from. */
+.ride-wash {
+  inset: 0;
+  background: var(--ride-rain-wash);
+}
+.ride-puddles {
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 14%;
+  background:
+    radial-gradient(9% 24% at 12% 74%, var(--ride-puddle), transparent),
+    radial-gradient(5% 16% at 37% 34%, var(--ride-puddle), transparent),
+    radial-gradient(11% 22% at 64% 80%, var(--ride-puddle), transparent),
+    radial-gradient(4% 14% at 88% 46%, var(--ride-puddle), transparent);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+}
+.ride-rain {
+  inset: -25% -12%;
+  rotate: 16deg;
+}
+.ride-rain i {
+  position: absolute;
+  width: 1px;
+  height: 13%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, transparent, var(--ride-drop));
 }
 .ride-road {
   left: 0;
@@ -140,7 +289,7 @@
   top: 38%;
   width: 70%;
   height: 40%;
-  background: radial-gradient(60% 50% at 0% 50%, rgb(255 232 180 / 50%), transparent 75%);
+  background: radial-gradient(60% 50% at 0% 50%, var(--ride-beam), transparent 75%);
   clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
   mix-blend-mode: screen;
 }
@@ -192,8 +341,25 @@
   .ride-streaks line {
     animation: ride-streak 0.75s linear var(--d) infinite;
   }
-  .ride-scene:not([data-on]) *,
-  html:is([data-splash="play"], [data-splash="run"]) .ride-scene * {
+  .ride-tint {
+    transition: opacity var(--dur-slow) var(--ease-out-expo);
+  }
+  .ride-stars i {
+    animation: ride-twinkle 2.8s ease-in-out var(--d) infinite alternate;
+  }
+  .ride-roadside::after {
+    animation: ride-lamps 2.6s ease-in-out infinite alternate;
+  }
+  .ride-puddles {
+    animation:
+      ride-scroll 2.25s linear infinite,
+      ride-shimmer 1.6s ease-in-out infinite alternate;
+  }
+  .ride-rain i {
+    animation: ride-rain var(--dur) linear var(--d) infinite;
+  }
+  .ride-scene:not([data-on]) :is(*, *::after),
+  html:is([data-splash="play"], [data-splash="run"]) .ride-scene :is(*, *::after) {
     animation-play-state: paused;
   }
 }
@@ -242,6 +408,32 @@
   100% {
     left: 46%;
     opacity: 0;
+  }
+}
+@keyframes ride-twinkle {
+  to {
+    opacity: 0.25;
+    scale: 0.6;
+  }
+}
+@keyframes ride-lamps {
+  to {
+    opacity: 0.72;
+  }
+}
+@keyframes ride-shimmer {
+  to {
+    opacity: 0.55;
+  }
+}
+/* From well above its spot to well below it (13% tall, so ±800% of itself
+   is about the rain box's height either way). */
+@keyframes ride-rain {
+  from {
+    translate: 0 -800%;
+  }
+  to {
+    translate: 0 800%;
   }
 }
 @keyframes ride-flipbook {
