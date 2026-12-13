@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 import { Flame } from "lucide-react";
 import { BlurImage } from "@/components/blur-image";
 import { VegMark } from "@/components/veg-mark";
@@ -106,7 +106,7 @@ export function PopularRail({ rail }: { rail: Rail }) {
             className="animate-slide-up-in w-36 shrink-0 snap-start"
             style={{ animationDelay: `${Math.min(i, 5) * 60}ms` }}
           >
-            <Link
+            <IntentLink
               href={`/restaurants/${d.restaurantId}?dish=${d.id}`}
               transitionTypes={["nav-forward"]}
               className="pressable group block rounded-[1.25rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/80"
@@ -130,7 +130,7 @@ export function PopularRail({ rail }: { rail: Rail }) {
               <p className="mt-2 line-clamp-2 text-sm leading-snug font-semibold">{d.name}</p>
               <p className="truncate text-xs text-muted-foreground">{d.restaurantName}</p>
               <p className="mt-0.5 font-heading font-bold text-primary">{formatRupees(d.price)}</p>
-            </Link>
+            </IntentLink>
           </li>
         ))}
       </ul>

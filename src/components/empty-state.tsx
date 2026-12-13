@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
+import { MascotClip } from "@/components/mascot/mascot-clip";
+import type { MascotSpot } from "@/lib/mascot/clips";
 import { cn } from "@/lib/utils";
 
 // Three real menu photos fanned out like plates on a table — the "nothing
@@ -15,11 +17,13 @@ const PLATES = [
 
 /**
  * Shared empty state. `art="plates"` for the big "you haven't started yet"
- * moments; pass an `icon` instead for small, in-place ones like a search
- * with no results, where a photo spread would be too loud.
+ * moments, or `mascot` (a spot) for a looping mascot clip on its ivory
+ * tile instead; pass an `icon` for small, in-place ones like a search with
+ * no results, where a photo spread would be too loud.
  */
 export function EmptyState({
   art,
+  mascot,
   icon: Icon,
   title,
   children,
@@ -27,6 +31,8 @@ export function EmptyState({
   compact = false,
 }: {
   art?: "plates";
+  /** A mascot clip from this spot's pool (src/lib/mascot/clips.ts). */
+  mascot?: MascotSpot;
   icon?: LucideIcon;
   title: string;
   children?: ReactNode;
@@ -53,6 +59,7 @@ export function EmptyState({
           ))}
         </div>
       )}
+      {mascot && <MascotClip spot={mascot} className="animate-pop-in size-36 rounded-[2rem] shadow-raised" />}
       {Icon && (
         <span
           className="animate-pop-in flex size-16 items-center justify-center rounded-[1.25rem] bg-brand-soft text-brand-soft-foreground shadow-card"

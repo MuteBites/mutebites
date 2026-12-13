@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 import { BlurImage } from "@/components/blur-image";
 import { VegMark } from "@/components/veg-mark";
 import { getDishPhoto } from "@/lib/data/dish-photos";
@@ -37,7 +37,7 @@ export function DishGrid({ dishes, restaurants }: { dishes: SearchableDish[]; re
               className="animate-slide-up-in"
               style={{ animationDelay: `${Math.min(i % PAGE, 7) * 45}ms` }}
             >
-              <Link
+              <IntentLink
                 href={`/restaurants/${d.restaurantId}?dish=${d.id}`}
                 transitionTypes={["nav-forward"]}
                 className="pressable group block rounded-[1.25rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/80"
@@ -72,7 +72,7 @@ export function DishGrid({ dishes, restaurants }: { dishes: SearchableDish[]; re
                 </p>
                 {r && <p className="mt-0.5 truncate text-xs text-muted-foreground">{r.name}</p>}
                 <p className="mt-1 font-heading font-bold text-primary">{formatRupees(d.price)}</p>
-              </Link>
+              </IntentLink>
             </li>
           );
         })}

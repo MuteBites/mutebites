@@ -20,7 +20,11 @@ export const config = {
     // opengraph-image (app/sitemap.ts, app/opengraph-image.tsx) are fetched
     // signed out by search engines and link-preview bots.
     // api/csp-report receives CSP violation reports, including from the
-    // signed-out login page.
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|admin.webmanifest|opengraph-image|api/csp-report|sw.js|manifest.webmanifest|apple-icon|icons/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    // signed-out login page. mascot/ (public/mascot, the mascot clips and
+    // pictures) and every static media / font extension skip it too: a
+    // video is fetched in many Range requests, and each one running the
+    // proxy (getUser) would burn function time on the free plan — and a
+    // signed-out visitor would get a 307 instead of the file.
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|admin.webmanifest|opengraph-image|api/csp-report|sw.js|manifest.webmanifest|apple-icon|icons/|mascot/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|mp4|webm|woff|woff2)$).*)",
   ],
 };

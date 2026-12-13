@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Construction, Loader2, Skull, type LucideIcon } from "lucide-react";
 import {
   AlertDialog,
@@ -56,7 +55,6 @@ export function SiteSwitches({
   message: string | null;
   updatedAt: string | null;
 }) {
-  const router = useRouter();
   const [draft, setDraft] = useState(message ?? "");
   const [target, setTarget] = useState<SiteMode | null>(null);
   const [pending, startTransition] = useTransition();
@@ -69,7 +67,6 @@ export function SiteSwitches({
           next === "live" ? "The site is back." : next === "killed" ? "The site is killed." : "Maintenance mode is on.",
         );
         onDone?.();
-        router.refresh();
       } else {
         toast.error(result.error);
       }

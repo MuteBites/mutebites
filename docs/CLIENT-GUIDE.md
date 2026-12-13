@@ -154,6 +154,11 @@ offer, amount and status) as a file that opens in Excel or Google Sheets.
 
 - **Lunch is fixed.** Any order placed **before 12:45 PM** is delivered
   **between 1:45 and 2 PM**. Nothing to set.
+- **Normal delivery** (the Delivery tab's default switch): one evening
+  delivery for every restaurant that's on: orders until **6:30 PM**,
+  delivered **between 7:45 and 8 PM** (the university's rule). You only add
+  a message and the delivery person's phone. Switch to **Batches** for the
+  per-restaurant batches below.
 - **Evening and night run in batches** you add per restaurant on the
   **Delivery** tab (it lists the restaurants that are turned on). Each
   batch is **"orders until … → delivered by …"**, for example:

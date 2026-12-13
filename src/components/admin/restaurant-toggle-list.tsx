@@ -104,9 +104,11 @@ function RestaurantToggleCard({
         toast.success(`Ordering is open again, and ${restaurant.name} is on.${openPushNote(result.push ?? ordering.push)}`);
       } else {
         toast.error(`Ordering is open again, but ${restaurant.name} couldn't be turned on. Try again.`);
+        // Ordering did open, but setOrderingMode() only revalidates /admin —
+        // re-read Kitchen so it stops showing campus ordering as closed.
+        router.refresh();
       }
       setAskReopen(false);
-      router.refresh();
     });
   }
 
@@ -165,10 +167,7 @@ function RestaurantToggleCard({
         open={askTime}
         onOpenChange={setAskTime}
         restaurants={[{ id: restaurant.id, name: restaurant.name }]}
-        onSaved={() => {
-          router.refresh();
-          turn(true);
-        }}
+        onSaved={() => turn(true)}
       />
 
       <AlertDialog open={askReopen} onOpenChange={(open) => !open && !pending && setAskReopen(false)}>

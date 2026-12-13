@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Banknote, MapPin } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { PassArt } from "@/components/theme/pass-art";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { GoogleSignInButton } from "./google-sign-in-button";
 import { KaapiLoginScene } from "./kaapi-login-scene";
+import { SignInError } from "./sign-in-error";
 import "./login.css";
 
 // The page search engines land on (everything else needs sign-in), so it
@@ -77,9 +79,7 @@ const SPARKLES: [string, string, number, string][] = [
   ["36%", "62%", 12, "-2.3s"],
 ];
 
-export default async function LoginPage({ searchParams }: PageProps<"/login">) {
-  const { error } = await searchParams;
-
+export default function LoginPage() {
   return (
     <main className="relative mx-auto flex w-full max-w-md flex-1 flex-col overflow-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }} />
@@ -188,14 +188,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           className="animate-slide-up-in mt-7 w-full"
           style={{ animationDelay: "170ms" }}
         >
-          {error && (
-            <p
-              role="alert"
-              className="mb-4 rounded-xl bg-brand-soft px-4 py-3 text-center text-sm text-brand-soft-foreground"
-            >
-              Sign-in didn&apos;t go through — give it another shot.
-            </p>
-          )}
+          {/* ?error from the OAuth callback — read on the client so /login prerenders. */}
+          <Suspense fallback={null}>
+            <SignInError />
+          </Suspense>
           <GoogleSignInButton />
           <p className="mt-4 text-center text-xs text-muted-foreground">
             By continuing you agree to our{" "}

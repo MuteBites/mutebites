@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Inbox, Loader2, Search, X } from "lucide-react";
 import {
   AlertDialog,
@@ -65,7 +64,6 @@ export function OrderBoard({
   dueById?: Record<string, string | null>;
   confirmedTools?: ReactNode;
 }) {
-  const router = useRouter();
   // Statuses changed here, until the server re-fetch catches up.
   const [changed, setChanged] = useState<Record<string, OrderStatus>>({});
   const statusOf = (o: AdminOrder) => changed[o.id] ?? o.status;
@@ -123,7 +121,6 @@ export function OrderBoard({
             ? `${formatOrderNumber(order.dailyNumber)} delivered.`
             : `${formatOrderNumber(order.dailyNumber)} confirmed. The student gets a notification.`,
         );
-        router.refresh();
       } else {
         setChanged((c) => ({ ...c, [order.id]: from }));
         toast.error(result.error);
@@ -141,7 +138,6 @@ export function OrderBoard({
         setChanged((c) => ({ ...c, [order.id]: "cancelled" }));
         setCancelling(null);
         toast.success(`${formatOrderNumber(order.dailyNumber)} cancelled.`);
-        router.refresh();
       } else {
         toast.error(result.error);
       }

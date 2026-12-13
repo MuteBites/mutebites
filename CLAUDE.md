@@ -213,7 +213,11 @@ Food delivery site for VIT-AP University students.
   token and the delivery time. **Delivery modes** (13–16 Nov 2026): the
   Delivery tab has a **Normal / Batches** switch (`app_settings.delivery_mode`,
   default `normal`). Normal = one fixed evening delivery for every
-  restaurant — orders until 6:50 PM, delivered 8:00–8:15 PM (stored as
+  restaurant — orders until **6:30 PM**, delivered **7:45–8:00 PM** (the
+  university's rule since 13 Dec 2026 — it was 6:50 / 8:00–8:15;
+  `NORMAL_TIMES` in `delivery-actions.ts` and `setRestaurantActive()` in
+  `admin/actions.ts`; `20261213000000_evening_delivery_745.sql` moved the
+  day's batches and open orders) (stored as
   `delivery_batches` rows with `deliver_from` for the window); the admin
   only sets a message and the delivery person's phone per restaurant.
   **Lunch has its own message too** (17 Nov 2026, both modes): the
@@ -352,6 +356,31 @@ Food delivery site for VIT-AP University students.
 - **Icons**: lucide only — no emoji anywhere in the UI (they render
   differently per OS and clashed with the icon set). Big
   moments get `CelebrationOverlay`, not an emoji-laden toast.
+- **Mascot clips** (13 Dec 2026): short looping cartoons of the mascot
+  (Flow / Veo, ivory ground) as static files in `public/mascot/` —
+  `<key>.mp4` (480 × 480 H.264, ≤ 250 KB) + `<key>.webp` poster, or
+  `<key>-1.webp`, `-2.webp` … for picture entries. Listed in
+  `src/lib/mascot/manifest.json` (key, source scene file, `spots`,
+  `festival`, optional `crop`); `node scripts/build-mascot-clips.mjs`
+  (ffmpeg + sharp; sources from `MASCOT_SRC`, default
+  `~/flow-agent-out/MuteBitesMascot`) encodes what's new — add a line, re-run.
+  `src/lib/mascot/clips.ts`: spots `home` (beside Home's time-of-day line),
+  `about` (the About popup's hero strip), `orders-empty` (Orders' empty
+  state, `EmptyState mascot=`), `tracking` (the order ticket's step card
+  corner) and `popups` (top of `CelebrationOverlay`); `pickMascot()` takes
+  a random one from the spot's pool, never the last one shown on that
+  device (`mutebites.mascot-last`). `FESTIVALS` (AP dates, 2026–28): a
+  festival with media takes over every spot from 3 days before to 3 days
+  after (Christmas 16–26 Dec, New Year 29 Dec – 2 Jan); majors beat
+  minors, then the nearest date. Majors get videos, minors still pictures
+  (a slow cross-fade), by the owner's list in `FESTIVALS`; Good Friday and
+  Muharram (Ashura) are never listed. `/mascot/*` is cached a day
+  (`next.config.ts`, stale-while-revalidate a week).
+  `MascotClip` (`src/components/mascot/mascot-clip.tsx`): server renders
+  the empty ivory tile, picks after mount, mounts the video only near the
+  screen (`preload="none"`), plays only on screen with the tab visible and
+  the splash gone; reduced motion = the poster. The proxy matcher skips
+  `/mascot/` and media extensions, so a clip never costs a function call.
 - **Bottom bar** (`TabBar`, `src/components/nav/tab-bar.tsx`, redesign 14
   Oct 2026): mounted once in the **root layout**, not per page, so it stays
   alive across tab changes and its lit amber pill (`surface-primary

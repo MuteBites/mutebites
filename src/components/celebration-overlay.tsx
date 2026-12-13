@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ConfettiBurst } from "@/components/orders/confetti-burst";
 import { HeroMotif } from "@/components/theme/hero-motif";
+import { MascotClip } from "@/components/mascot/mascot-clip";
 import { playOrderPlacedSound } from "@/lib/sound/play";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,7 @@ export function CelebrationOverlay({
   confettiOnceKey,
   onDone,
 }: {
-  /** The moment's content: art, headline, detail. Sits on `surface-hero bg-hero`. */
+  /** The moment's content: art, headline, detail, under the mascot clip. Sits on `surface-hero bg-hero`. */
   children: ReactNode;
   /** How long it stays up before fading out, in ms. */
   duration?: number;
@@ -95,7 +96,12 @@ export function CelebrationOverlay({
         className="animate-ping-slow pointer-events-none absolute size-56 rounded-full bg-hero-accent/25 blur-3xl"
       />
       {showConfetti && <ConfettiBurst />}
-      <div className="relative flex flex-col items-center">{children}</div>
+      <div className="relative flex flex-col items-center">
+        {/* The mascot cheering from its ivory tile (the popups pool, or the
+            festival that's on) above the moment's own content. */}
+        <MascotClip spot="popups" className="animate-pop-in mb-5 size-32 rounded-[2rem] shadow-raised ring-4 ring-hero-foreground/20" />
+        {children}
+      </div>
       <p className="relative mt-6 text-sm text-hero-foreground/85">Tap to continue</p>
     </div>
   );

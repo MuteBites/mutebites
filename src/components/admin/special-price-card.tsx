@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { BadgePercent } from "lucide-react";
 import { IconTile } from "@/components/icon-tile";
 import { Switch } from "@/components/admin/offers-card";
@@ -11,7 +10,6 @@ import { toast } from "@/lib/toast/store";
 
 /** Spice Magic's ₹170 offer switch on /admin/offers (28 Nov 2026). */
 export function SpecialPriceCard({ on }: { on: boolean }) {
-  const router = useRouter();
   const [checked, setChecked] = useState(on);
   const [prev, setPrev] = useState(on);
   if (on !== prev) {
@@ -31,7 +29,6 @@ export function SpecialPriceCard({ on }: { on: boolean }) {
         return;
       }
       toast.success(`${SPECIAL_PRICE.restaurant} ₹${SPECIAL_PRICE.price} offer ${next ? "on" : "off"}`);
-      router.refresh();
     });
   }
 

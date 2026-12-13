@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Loader2, Power } from "lucide-react";
 import {
   AlertDialog,
@@ -43,7 +42,6 @@ const CONFIRM: Record<OrderingMode, { title: string; body: string; action: strin
  * from the server (getOrderingState) and is re-fetched after every change.
  */
 export function OrderingKillSwitch({ ordering }: { ordering: OrderingState }) {
-  const router = useRouter();
   const [target, setTarget] = useState<OrderingMode | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -58,7 +56,6 @@ export function OrderingKillSwitch({ ordering }: { ordering: OrderingState }) {
           target === "open" ? `Ordering is open.${openPushNote(result.push)}` : "Ordering is closed.",
         );
         setTarget(null);
-        router.refresh();
       } else {
         toast.error(result.error);
       }

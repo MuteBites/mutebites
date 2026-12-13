@@ -2,6 +2,7 @@ import { Moon, Sun, Sunrise, Sunset, type LucideIcon } from "lucide-react";
 import { AboutMuteBitesDialog } from "@/components/home/about-mutebites-dialog";
 import { ScriptName } from "@/components/theme/script-name";
 import { BrandLogo } from "@/components/brand-logo";
+import { MascotClip } from "@/components/mascot/mascot-clip";
 import { ChannelPopover } from "@/components/channel/channel-popover";
 import { Avatar, initialsOf } from "@/components/taste/avatar";
 import { OpenTasteSheetButton } from "@/components/taste/taste-sheet";
@@ -61,10 +62,15 @@ export function HomeHeader({
           </OpenTasteSheetButton>
         </div>
       </div>
-      <p className="relative mt-8 flex items-center gap-1.5 text-sm font-semibold">
-        <Icon className="size-4 shrink-0" aria-hidden="true" />
-        {greeting}
-      </p>
+      {/* The time-of-day line, with the mascot waving from a small ivory
+          tile at its end (a clip from Home's pool, or the festival's). */}
+      <div className="relative mt-3 flex items-end justify-between gap-3">
+        <p className="flex items-center gap-1.5 text-sm font-semibold">
+          <Icon className="size-4 shrink-0" aria-hidden="true" />
+          {greeting}
+        </p>
+        <MascotClip spot="home" className="size-18 shrink-0 rounded-[1.25rem] shadow-card ring-2 ring-card" />
+      </div>
       <h1 className="text-heading relative mt-1 font-heading text-display font-bold break-words">
         Hey, <ScriptName text={fullName} />
       </h1>

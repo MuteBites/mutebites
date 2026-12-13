@@ -113,7 +113,7 @@ export default async function OrdersPage() {
 function EmptyOrders() {
   return (
     <EmptyState
-      art="plates"
+      mascot="orders-empty"
       title="No orders yet"
       action={
         <Link

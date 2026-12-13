@@ -1,5 +1,6 @@
 import "server-only";
 
+import { Agent } from "node:https";
 import webpush from "web-push";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -12,6 +13,14 @@ export const ADMIN_ALERT_EMAILS = ["mutebites5@gmail.com"];
 
 /** Contact address push services use to reach us about a misbehaving sender. */
 const CONTACT = `mailto:${ADMIN_ALERT_EMAILS[0]}`;
+
+/**
+ * One keep-alive agent per server instance, so a burst of sends (an
+ * "ordering is open" push to every subscriber, or back-to-back status
+ * changes on a warm function) reuses the TLS connection to each push
+ * service instead of a fresh handshake per notification — less CPU.
+ */
+const pushAgent = new Agent({ keepAlive: true });
 
 export type PushPayload = {
   title: string;
@@ -63,7 +72,7 @@ export async function deliver(
         await webpush.sendNotification(
           { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
           body,
-          { TTL: 60 * 30, urgency: payload.urgent ? "high" : "normal" },
+          { TTL: 60 * 30, urgency: payload.urgent ? "high" : "normal", agent: pushAgent },
         );
       } catch (error) {
         const status = (error as { statusCode?: number }).statusCode;

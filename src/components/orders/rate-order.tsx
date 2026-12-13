@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Loader2, MessageSquareText, Star, X } from "lucide-react";
 import { BlurImage } from "@/components/blur-image";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
@@ -142,7 +141,6 @@ function RateSheet({
   items: OrderItem[];
   onRated: (review: OrderReview) => void;
 }) {
-  const router = useRouter();
   const [ratings, setRatings] = useState<Record<string, number>>({});
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -157,7 +155,6 @@ function RateSheet({
       if (result.ok) {
         toast.success("Thanks for rating!");
         onRated({ note: note.trim() || null, createdAt: new Date().toISOString(), ratings });
-        router.refresh();
       } else {
         setError(result.error);
         toast.error(result.error);

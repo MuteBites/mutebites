@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Gift } from "lucide-react";
 import { IconTile } from "@/components/icon-tile";
 import { Switch } from "@/components/admin/offers-card";
@@ -19,7 +18,6 @@ const RESTAURANTS = [...new Set(DEALS.map((d) => d.restaurant))];
  * real rule.
  */
 export function DealsCard({ on }: { on: DealKey[] }) {
-  const router = useRouter();
   const isOn = (r: string) => DEALS.some((d) => d.restaurant === r && on.includes(d.key));
   const serverState = RESTAURANTS.map(isOn).join();
   const [state, setState] = useState(() => new Map(RESTAURANTS.map((r) => [r, isOn(r)])));
@@ -44,7 +42,6 @@ export function DealsCard({ on }: { on: DealKey[] }) {
         return;
       }
       toast.success(`${r} offers ${next ? "on" : "off"}`);
-      router.refresh();
     });
   }
 

@@ -5,7 +5,9 @@
 // inherit plum's value).
 // Run: npm run audit:contrast — exits non-zero if anything fails.
 import fs from 'node:fs';
-const css = fs.readFileSync('src/app/globals.css', 'utf8');
+// CRLF-safe: a Windows checkout (core.autocrlf) gives globals.css CRLF line
+// endings, which the block regex below (written for \n) would miss entirely.
+const css = fs.readFileSync('src/app/globals.css', 'utf8').replace(/\r\n/g, '\n');
 // Every top-level block whose selector list includes this selector (a
 // block can list several, e.g. ":root,\n[data-palette=\"plum\"]").
 const block = (sel) => {

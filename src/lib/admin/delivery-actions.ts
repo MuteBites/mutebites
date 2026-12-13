@@ -19,7 +19,7 @@ export type BatchInput = {
   orderUntil: string;
   /** "HH:MM", 24-hour IST — when it'll be at Main Gate. */
   deliverAt: string;
-  /** "HH:MM" — normal delivery's window start ("between 8:00 and 8:15"), optional. */
+  /** "HH:MM" — normal delivery's window start ("between 7:45 and 8:00"), optional. */
   deliverFrom?: string;
   note?: string;
   riderPhone?: string;
@@ -249,7 +249,7 @@ export async function moveOrderToBatch(orderId: string, batchId: string): Promis
 }
 
 /** Normal delivery's fixed times (IST). */
-const NORMAL_TIMES = { orderUntil: "18:50", deliverFrom: "20:00", deliverAt: "20:15" };
+const NORMAL_TIMES = { orderUntil: "18:30", deliverFrom: "19:45", deliverAt: "20:00" };
 
 /** The Delivery tab's switch: one normal evening delivery for all, or batches per restaurant. */
 export async function setDeliveryMode(mode: "normal" | "batches"): Promise<{ ok: true } | { ok: false; error: string }> {
@@ -274,7 +274,8 @@ export async function setNormalDelivery(input: BatchInput): Promise<DeliveryActi
   if (denied) return denied;
   const now = new Date();
   // Normal delivery's times are fixed (client's call, 13 Nov 2026): orders
-  // until 6:50 PM, delivered 8:00–8:15 PM. Only the message and the
+  // until 6:30 PM, delivered 7:45–8:00 PM (university rule since 13 Dec
+  // 2026; it was 6:50 / 8:00–8:15). Only the message and the
   // delivery person's phone are the admin's.
   const parsed = parseInput({ ...input, ...NORMAL_TIMES }, now);
   if ("error" in parsed) return { ok: false, error: parsed.error! };

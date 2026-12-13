@@ -37,6 +37,15 @@ const nextConfig: NextConfig = {
   // (buttons that silently did nothing until a refresh). See
   // node_modules/next/dist/docs/.../next-config-js/deploymentId.md.
   deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
+  experimental: {
+    // Client router cache: keep a visited dynamic page for 30 s (the default
+    // is 0), so tapping back and forth between tabs / a menu and Home within
+    // half a minute reuses it instead of a fresh server render each time —
+    // Vercel CPU on the Hobby plan. Server actions that revalidate still
+    // clear it, so an admin's or student's own change shows at once.
+    // node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/staleTimes.md
+    staleTimes: { dynamic: 30 },
+  },
   async headers() {
     return [
       {
@@ -51,6 +60,14 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
+      },
+      {
+        // The mascot clips and pictures (public/mascot, built by
+        // scripts/build-mascot-clips.mjs): cache a day, then serve stale
+        // for a week while revalidating. Not immutable — a re-encode keeps
+        // the same file name.
+        source: "/mascot/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
     ];
   },

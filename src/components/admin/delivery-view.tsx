@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { MessageSquareText, Pencil, Phone, Plus, Trash2, Truck } from "lucide-react";
 import { EmptyState } from "@/components/empty-state";
 import { delayBatch, removeBatch, setDeliveryMode } from "@/lib/admin/delivery-actions";
@@ -36,7 +35,6 @@ export function DeliveryView({
   /** Open orders per batch id. */
   openByBatch: Record<string, number>;
 }) {
-  const router = useRouter();
   const [target, setTarget] = useState<Target>(null);
   const [busy, startBusy] = useTransition();
   // Only restaurants that are on (Kitchen) — the client's call.
@@ -63,7 +61,6 @@ export function DeliveryView({
       const result = await work();
       if (result.ok) {
         toast.success(done(result.notified));
-        router.refresh();
       } else {
         toast.error(result.error);
       }
@@ -316,7 +313,7 @@ export function DeliveryView({
               </div>
             </div>
           ) : (
-            <p className="mt-1 text-sm">Orders until <b>6:50 PM</b> → delivered <b>8:00–8:15 PM</b>. Set automatically when a restaurant is turned on.</p>
+            <p className="mt-1 text-sm">Orders until <b>6:30 PM</b> → delivered <b>7:45–8:00 PM</b>. Set automatically when a restaurant is turned on.</p>
           )}
           {/* Each restaurant's own message and delivery person. */}
           <ul className="mt-3 flex flex-col gap-2">
@@ -349,7 +346,6 @@ export function DeliveryView({
           normal={target.normal}
           lunch={target.lunch}
           allOn={!target.batch && target.restaurants.length === 1 ? allOn : undefined}
-          onSaved={() => router.refresh()}
         />
       )}
     </>

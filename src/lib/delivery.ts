@@ -21,7 +21,7 @@ export type Batch = {
   orderUntil: string;
   /** When it'll be at Main Gate. */
   deliverAt: string;
-  /** Normal delivery's window start ("between 8:00 and 8:15"), or null. */
+  /** Normal delivery's window start ("between 7:45 and 8:00"), or null. */
   deliverFrom: string | null;
   note: string | null;
   /** "+91XXXXXXXXXX", or null. */

@@ -178,16 +178,16 @@ export async function setRestaurantActive(
               .maybeSingle()
           : { data: null };
       if (settings?.delivery_mode === "normal") {
-        // Normal delivery: fixed times — orders until 6:50 PM, delivered
-        // 8:00–8:15 PM — with today's message / rider copied if set.
+        // Normal delivery: fixed times — orders until 6:30 PM, delivered
+        // 7:45–8:00 PM (university rule, 13 Dec 2026) — with today's message / rider copied if set.
         const day = startOfTodayIST().getTime();
         const at = (h: number, m: number) => new Date(day + (h * 60 + m) * 60_000).toISOString();
         const { error: batchError } = await supabase.from("delivery_batches").insert({
           restaurant_id: restaurantId,
           day: todayKey(),
-          order_until: at(18, 50),
-          deliver_from: at(20, 0),
-          deliver_at: at(20, 15),
+          order_until: at(18, 30),
+          deliver_from: at(19, 45),
+          deliver_at: at(20, 0),
           note: normal?.note ?? null,
           rider_phone: normal?.rider_phone ?? null,
         });

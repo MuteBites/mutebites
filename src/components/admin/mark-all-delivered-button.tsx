@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import {
   AlertDialog,
@@ -41,7 +40,6 @@ export function MarkAllDeliveredButton({
   /** "8:30 PM" — when the earliest still-waiting confirmed order is due, or null if none are waiting. */
   nextSlotEnd: string | null;
 }) {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -57,7 +55,6 @@ export function MarkAllDeliveredButton({
       const result = await markAllConfirmedDelivered();
       if (result.ok) {
         setOpen(false);
-        router.refresh();
         toast.success(`${result.count} order${result.count === 1 ? "" : "s"} marked delivered.`);
       } else {
         toast.error(result.error);

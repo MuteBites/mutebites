@@ -80,9 +80,9 @@ export function DeliveryDialog({
   onSaved?: () => void;
 }) {
   const [chips] = useState(() => nextHalfHours(new Date()));
-  const [until, setUntil] = useState(batch ? toHHMM(new Date(batch.orderUntil)) : normal ? "18:50" : "");
-  const [at, setAt] = useState(batch ? toHHMM(new Date(batch.deliverAt)) : normal ? "20:15" : "");
-  const [from, setFrom] = useState(batch?.deliverFrom ? toHHMM(new Date(batch.deliverFrom)) : normal ? "20:00" : "");
+  const [until, setUntil] = useState(batch ? toHHMM(new Date(batch.orderUntil)) : normal ? "18:30" : "");
+  const [at, setAt] = useState(batch ? toHHMM(new Date(batch.deliverAt)) : normal ? "20:00" : "");
+  const [from, setFrom] = useState(batch?.deliverFrom ? toHHMM(new Date(batch.deliverFrom)) : normal ? "19:45" : "");
   const [note, setNote] = useState(batch?.note ?? "");
   const [phone, setPhone] = useState(batch?.riderPhone ? formatLocalMobile(batch.riderPhone.replace(/^\+91/, "")) : "");
   const [forAll, setForAll] = useState(false);
@@ -142,7 +142,7 @@ export function DeliveryDialog({
           </p>
         ) : normal ? (
           <p className="mt-4 rounded-2xl bg-secondary px-4 py-3 text-sm">
-            Fixed times: orders until <b>6:50 PM</b>, delivered <b>8:00–8:15 PM</b>.
+            Fixed times: orders until <b>6:30 PM</b>, delivered <b>7:45–8:00 PM</b>.
           </p>
         ) : (
         <>

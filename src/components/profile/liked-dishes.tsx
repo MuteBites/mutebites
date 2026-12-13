@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 import { BlurImage } from "@/components/blur-image";
 import { Heart } from "lucide-react";
 import { VegMark } from "@/components/veg-mark";
@@ -34,7 +34,7 @@ export function LikedDishes({ dishes }: { dishes: LikedDish[] }) {
             const photo = getDishPhoto(d.restaurantName, d.name);
             return (
               <li key={d.id} className="w-32 shrink-0 snap-start">
-                <Link
+                <IntentLink
                   href={`/restaurants/${d.restaurantId}?dish=${d.id}`}
                   transitionTypes={["nav-forward"]}
                   className="pressable group block rounded-[1.25rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/80"
@@ -67,7 +67,7 @@ export function LikedDishes({ dishes }: { dishes: LikedDish[] }) {
                   <p className="mt-2 line-clamp-2 text-sm leading-snug font-semibold">{d.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{d.restaurantName}</p>
                   <p className="mt-0.5 font-heading font-bold text-primary">{formatRupees(d.price)}</p>
-                </Link>
+                </IntentLink>
               </li>
             );
           })}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { BadgePercent, Gift } from "lucide-react";
 import { IconTile } from "@/components/icon-tile";
 import { setOfferEnabled, setOfferRestaurant } from "@/lib/admin/actions";
@@ -29,7 +28,6 @@ export function OffersCard({
   restaurants: Restaurant[];
   excluded: Record<PercentOfferKey, string[]>;
 }) {
-  const router = useRouter();
   const [on, setOn] = useState(() => new Set(active));
   const [off, setOff] = useState(() => toKeys(excluded));
   // Resync when the server re-fetch changes it (another admin, another tab).
@@ -64,7 +62,6 @@ export function OffersCard({
       setPending((p) => flip(p, id, false));
       if (result.ok) {
         toast.success(done);
-        router.refresh();
       } else {
         undo();
         toast.error(result.error);

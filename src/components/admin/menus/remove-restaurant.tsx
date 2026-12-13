@@ -74,7 +74,6 @@ export function RemoveRestaurantButton({ id, name }: { id: string; name: string 
 
 /** "Add back" on a removed restaurant's row in Menus — it comes back switched off. */
 export function AddBackRestaurantButton({ id, name }: { id: string; name: string }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   return (
@@ -86,7 +85,6 @@ export function AddBackRestaurantButton({ id, name }: { id: string; name: string
           const result = await setRestaurantRemoved(id, false);
           if (result.ok) {
             toast.success(`${name} is back. It's switched off: turn it on from Kitchen when you're ready.`);
-            router.refresh();
           } else {
             toast.error(result.error);
           }
@@ -105,7 +103,6 @@ export function AddBackRestaurantButton({ id, name }: { id: string; name: string
  * which one, confirms, and it moves to Removed restaurants (Add back there).
  */
 export function RemoveRestaurantPicker({ restaurants }: { restaurants: { id: string; name: string }[] }) {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -119,7 +116,6 @@ export function RemoveRestaurantPicker({ restaurants }: { restaurants: { id: str
         setOpen(false);
         setPicked(null);
         toast.success(`${chosen.name} is removed. Add it back any time under Removed restaurants.`);
-        router.refresh();
       } else {
         toast.error(result.error);
       }

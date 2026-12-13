@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 import { ArrowRight } from "lucide-react";
 import type { CardSlide } from "@/lib/data/dish-photos";
 import type { RestaurantMenuStats } from "@/lib/data/restaurants";
@@ -60,7 +60,7 @@ export function RestaurantCard({
   const paused = active && !orderingEnabled;
 
   return (
-    <Link
+    <IntentLink
       href={`/restaurants/${restaurant.id}`}
       transitionTypes={["nav-forward"]}
       className="pressable group block rounded-[1.75rem] border bg-card p-2 shadow-card outline-none hover:-translate-y-0.5 hover:shadow-raised focus-visible:ring-3 focus-visible:ring-ring/80"
@@ -135,7 +135,7 @@ export function RestaurantCard({
           )}
         </p>
       </div>
-    </Link>
+    </IntentLink>
   );
 }
 
@@ -165,7 +165,7 @@ function PartnerCard({
   return (
     <div className={cn(open ? "collab-card" : "rounded-[1.75rem]")}>
       {open && <span className="collab-ring" aria-hidden="true" />}
-      <Link
+      <IntentLink
         href={`/restaurants/${restaurant.id}`}
         transitionTypes={["nav-forward"]}
         className={cn(
@@ -229,7 +229,7 @@ function PartnerCard({
             )}
           </p>
         </div>
-      </Link>
+      </IntentLink>
     </div>
   );
 }

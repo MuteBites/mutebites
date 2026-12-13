@@ -18,8 +18,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { BlurImage } from "@/components/blur-image";
-import { BrandLogo } from "@/components/brand-logo";
 import { CelebrationOverlay } from "@/components/celebration-overlay";
+import { MascotClip } from "@/components/mascot/mascot-clip";
 import { DeliveryRoad } from "@/components/orders/delivery-road";
 import { NotifyMeCard } from "@/components/notifications/notify-me-card";
 import { RateOrder } from "@/components/orders/rate-order";
@@ -188,8 +188,7 @@ export function OrderTracking({
     <>
       {showSuccess && (
         <CelebrationOverlay confettiOnceKey={CONFETTI_SHOWN_KEY}>
-          <BrandLogo className="animate-pop-in size-20 rounded-3xl" />
-          <p className="animate-pop-in mt-5 font-heading text-2xl font-bold">Order placed!</p>
+          <p className="animate-pop-in font-heading text-2xl font-bold">Order placed!</p>
           <p className="mt-1 text-hero-foreground/85">Show this token at the gate</p>
           <p className="animate-pop-in mt-4 font-heading text-7xl font-bold tracking-tight text-hero-accent">
             {formatOrderNumber(initialOrder.dailyNumber)}
@@ -349,42 +348,47 @@ export function OrderTracking({
               </p>
             </div>
           ) : (
-            <ol className="mt-6 flex flex-col rounded-[1.5rem] border bg-card px-5 pt-5 pb-0 shadow-card">
-              {steps.map((step, i) => (
-                <li key={step.label} className="flex gap-4">
-                  <div className="flex flex-col items-center">
-                    <StepDot state={step.state} Icon={STEP_ICONS[i] ?? Check} />
-                    {i < steps.length - 1 && (
-                      <span
-                        className={cn(
-                          "w-0.5 flex-1 rounded-full",
-                          // Done stretches are solid green; what's still to come is dashed.
-                          step.state === "done"
-                            ? "bg-success"
-                            : "bg-[repeating-linear-gradient(to_bottom,var(--border)_0_4px,transparent_4px_8px)]",
-                        )}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                  <div className={cn("pb-6", step.state === "upcoming" && "opacity-50")}>
-                    <p className={cn("font-semibold", step.state === "current" && "text-primary")}>
-                      {step.label}
-                    </p>
-                    {step.state === "current" && !step.label.startsWith("Preparing") && (
-                      <p className="text-sm text-muted-foreground">Waiting for the restaurant to confirm…</p>
-                    )}
-                    {i === 0 && <p className="text-sm text-muted-foreground">{formatTime(initialOrder.createdAt)}</p>}
-                    {step.state === "current" && step.label.startsWith("Preparing") && (
-                      <p className="text-sm text-muted-foreground">We&apos;ll call you when we reach the gate.</p>
-                    )}
-                    {i === steps.length - 1 && step.state === "done" && (
-                      <p className="text-sm text-muted-foreground">{formatTime(updatedAt)}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div className="relative mt-6">
+              {/* The mascot keeps you company in the step card's top corner,
+                  beside the short first step (a clip from the tracking pool). */}
+              <MascotClip spot="tracking" className="absolute top-4 right-4 z-10 size-18 rounded-[1.25rem] shadow-card" />
+              <ol className="flex flex-col rounded-[1.5rem] border bg-card px-5 pt-5 pb-0 shadow-card">
+                {steps.map((step, i) => (
+                  <li key={step.label} className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <StepDot state={step.state} Icon={STEP_ICONS[i] ?? Check} />
+                      {i < steps.length - 1 && (
+                        <span
+                          className={cn(
+                            "w-0.5 flex-1 rounded-full",
+                            // Done stretches are solid green; what's still to come is dashed.
+                            step.state === "done"
+                              ? "bg-success"
+                              : "bg-[repeating-linear-gradient(to_bottom,var(--border)_0_4px,transparent_4px_8px)]",
+                          )}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                    <div className={cn("pb-6", step.state === "upcoming" && "opacity-50")}>
+                      <p className={cn("font-semibold", step.state === "current" && "text-primary")}>
+                        {step.label}
+                      </p>
+                      {step.state === "current" && !step.label.startsWith("Preparing") && (
+                        <p className="text-sm text-muted-foreground">Waiting for the restaurant to confirm…</p>
+                      )}
+                      {i === 0 && <p className="text-sm text-muted-foreground">{formatTime(initialOrder.createdAt)}</p>}
+                      {step.state === "current" && step.label.startsWith("Preparing") && (
+                        <p className="text-sm text-muted-foreground">We&apos;ll call you when we reach the gate.</p>
+                      )}
+                      {i === steps.length - 1 && step.state === "done" && (
+                        <p className="text-sm text-muted-foreground">{formatTime(updatedAt)}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           )}
 
           {/* Appears live the moment admin marks it delivered (status comes

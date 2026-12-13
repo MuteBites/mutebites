@@ -1111,7 +1111,8 @@ fixed slots are gone):
 - **Evening** follows the Delivery tab's **Normal / Batches** switch
   (`app_settings.delivery_mode`):
   - **Normal** (default): one fixed delivery for every restaurant —
-    orders until 6:50 PM, delivered 8:00–8:15 PM. Per restaurant the admin
+    orders until 6:30 PM, delivered 7:45–8:00 PM (university rule since 13
+    Dec 2026; it was 6:50 PM / 8:00–8:15 PM). Per restaurant the admin
     only adds a message and the delivery person's phone.
   - **Batches**: per restaurant the admin sets "orders until → delivered
     by" (several a night). An order joins the first batch still open and
@@ -1657,6 +1658,7 @@ in order, without the MuteBites menu data.
 11-16       Normal delivery: a message and delivery person per restaurant
 11-16       To collect tile opens the open orders to settle them
 11-16       Restaurants & menus: Remove restaurant picker next to Add restaurant
+12-13       Normal delivery: orders until 6:30, delivered 7:45-8:00 PM (university rule)
 ```
 
 ---
