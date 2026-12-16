@@ -1,5 +1,5 @@
 {
-  "$comment": "Mascot clips and pictures. scripts/build-mascot-clips.mjs encodes every entry from the Flow output folder (MASCOT_SRC, default ~/flow-agent-out/MuteBitesMascot) into public/mascot/; src/lib/mascot/clips.ts reads it for the pools. kind video: source = one scene mp4 -> <key>.mp4 + <key>.webp poster; crop = side of the centred square in source pixels (default: the full height); offsetX = source pixels to move that square right (negative: left). kind images: sources = 1:1 pictures -> <key>-1.webp, <key>-2.webp ... shown as a slow cross-fade. spots: home | about | orders-empty | tracking | popups. festival: a key from FESTIVALS in clips.ts (festival entries leave spots empty - a live festival takes over every spot).",
+  "$comment": "Mascot clips and pictures. scripts/build-mascot-clips.mjs encodes every entry from the Flow output folder (MASCOT_SRC, default ~/flow-agent-out/MuteBitesMascot) into public/mascot/; src/lib/mascot/clips.ts reads it for the pools. kind video: source = one scene mp4 -> <key>.mp4 + <key>.webp poster; crop = side of the centred square in source pixels (default: the full height); offsetX = source pixels to move that square right (negative: left). kind images: sources = 1:1 pictures -> <key>-1.webp, <key>-2.webp ... shown as a slow cross-fade. spots: home | about | orders-empty | tracking | popups, or a pop-up moment: milestone | offer | whatsapp | profile. festival: a key from FESTIVALS in clips.ts (festival entries leave spots empty - a live festival takes over every spot).",
   "clips": [
     { "key": "empty-cloche", "kind": "video", "source": "scene-02.mp4", "spots": ["orders-empty"] },
     { "key": "scooter-zoom", "kind": "video", "source": "scene-04.mp4", "spots": ["tracking"] },
@@ -112,9 +112,22 @@
     { "key": "islamic-new-year-lantern", "kind": "video", "source": "scene-145.mp4", "spots": [], "festival": "islamic-new-year" },
     { "key": "independence-kite", "kind": "video", "source": "scene-146.mp4", "spots": [], "festival": "independence-day" },
     { "key": "guru-gobind-halwa", "kind": "video", "source": "scene-147.mp4", "spots": [], "festival": "guru-gobind-singh-jayanti" },
-    { "key": "golden-ticket", "kind": "images", "sources": ["scene-148-1.png", "scene-148-2.png"], "spots": ["about", "home"] },
-    { "key": "biryani-trophy", "kind": "images", "sources": ["scene-149-1.png", "scene-149-2.png"], "spots": ["popups", "about"] },
+    { "key": "golden-ticket", "kind": "images", "sources": ["scene-148-1.png", "scene-148-2.png"], "spots": ["about", "home", "offer"] },
+    { "key": "biryani-trophy", "kind": "images", "sources": ["scene-149-1.png", "scene-149-2.png"], "spots": ["popups", "about", "milestone"] },
     { "key": "gate-pickup", "kind": "images", "sources": ["scene-150-1.png", "scene-150-2.png"], "spots": ["tracking", "home"] },
-    { "key": "unplugged", "kind": "images", "sources": ["scene-151-2.png"], "spots": ["orders-empty"] }
+    { "key": "unplugged", "kind": "images", "sources": ["scene-151-2.png"], "spots": ["orders-empty"] },
+    { "key": "hola-mohalla-pics", "kind": "images", "sources": ["scene-152-1.png", "scene-152-2.png", "scene-152-3.png"], "spots": [], "festival": "hola-mohalla" },
+    { "key": "mahavir-jayanti-pics", "kind": "images", "sources": ["scene-153-1.png", "scene-153-3.png"], "spots": [], "festival": "mahavir-jayanti" },
+    { "key": "hanuman-laddu-pics", "kind": "images", "sources": ["scene-154-1.png", "scene-154-2.png", "scene-154-3.png"], "spots": [], "festival": "hanuman-jayanti" },
+    { "key": "friendship-day-pics", "kind": "images", "sources": ["scene-155-1.png", "scene-155-2.png", "scene-155-3.png"], "spots": [], "festival": "friendship-day" },
+    { "key": "varalakshmi-pics", "kind": "images", "sources": ["scene-156-1.png", "scene-156-2.png", "scene-156-3.png"], "spots": [], "festival": "varalakshmi-vratham" },
+    { "key": "teachers-day-pics", "kind": "images", "sources": ["scene-157-1.png", "scene-157-2.png", "scene-157-3.png"], "spots": [], "festival": "teachers-day" },
+    { "key": "gandhi-jayanti-pics", "kind": "images", "sources": ["scene-158-1.png", "scene-158-2.png", "scene-158-3.png"], "spots": [], "festival": "gandhi-jayanti" },
+    { "key": "naraka-chaturdashi-pics", "kind": "images", "sources": ["scene-159-1.png", "scene-159-2.png", "scene-159-3.png"], "spots": [], "festival": "naraka-chaturdashi" },
+    { "key": "childrens-day-pics", "kind": "images", "sources": ["scene-160-1.png", "scene-160-2.png", "scene-160-3.png"], "spots": [], "festival": "childrens-day" },
+    { "key": "karthika-pournami-pics", "kind": "images", "sources": ["scene-161-1.png", "scene-161-2.png", "scene-161-3.png"], "spots": [], "festival": "karthika-pournami" },
+    { "key": "advent-pics", "kind": "images", "sources": ["scene-162-1.png", "scene-162-2.png", "scene-162-3.png"], "spots": [], "festival": "advent-sunday" },
+    { "key": "whatsapp-hello", "kind": "images", "sources": ["scene-163-1.png", "scene-163-2.png"], "spots": ["whatsapp"] },
+    { "key": "food-profile", "kind": "images", "sources": ["scene-164-1.png", "scene-164-2.png"], "spots": ["profile"] }
   ]
 }

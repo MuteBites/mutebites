@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { MascotClip } from "@/components/mascot/mascot-clip";
 import { afterSplash } from "@/components/splash/after-splash";
 import { useCart } from "@/lib/cart/store";
 import { answeredCount, type TasteProfile } from "@/lib/taste/options";
@@ -45,7 +46,13 @@ export function FinishProfileNudge({ taste }: { taste: TasteProfile }) {
     >
       <div className="rounded-[1.5rem] border bg-popover p-3.5 text-popover-foreground shadow-raised">
         <div className="flex items-start gap-3">
-          <ProgressRing answered={answered} />
+          {/* The mascot filling in its own card, the progress ring on its corner. */}
+          <span className="relative shrink-0">
+            <MascotClip spot="profile" className="size-16 rounded-2xl" />
+            <span className="absolute -right-2 -bottom-2 rounded-full bg-popover">
+              <ProgressRing answered={answered} />
+            </span>
+          </span>
           <div className="min-w-0 flex-1 pt-0.5">
             <p className="font-semibold">Finish your profile</p>
             <p className="text-sm leading-snug text-muted-foreground">
@@ -94,7 +101,7 @@ function ProgressRing({ answered }: { answered: number }) {
   const r = 18;
   const c = 2 * Math.PI * r;
   return (
-    <span className="relative flex size-11 shrink-0 items-center justify-center">
+    <span className="relative flex size-9 shrink-0 items-center justify-center">
       <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90" aria-hidden="true">
         <circle cx="22" cy="22" r={r} fill="none" strokeWidth="4" className="stroke-secondary" />
         <circle
@@ -109,7 +116,7 @@ function ProgressRing({ answered }: { answered: number }) {
           className="stroke-primary"
         />
       </svg>
-      <span className="font-heading text-xs font-bold tabular-nums">
+      <span className="font-heading text-[0.6875rem] font-bold tabular-nums">
         {answered}/3
         <span className="sr-only"> answered</span>
       </span>

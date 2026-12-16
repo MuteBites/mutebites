@@ -1,7 +1,7 @@
 "use client";
 
-import { BadgePercent, Gift, Sparkles } from "lucide-react";
-import { IconTile } from "@/components/icon-tile";
+import { Sparkles } from "lucide-react";
+import { MascotClip } from "@/components/mascot/mascot-clip";
 import { ConfettiBurst } from "@/components/orders/confetti-burst";
 import type { AppliedDeal, DealKey, NextDeal } from "@/lib/deals";
 import { formatRupees } from "@/lib/format";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  * needed. Each lands with FoodHub's "offer applied" moment in MuteBites'
  * colours: the card's border rings out green twice (`.offer-glow`),
  * MuteBites confetti falls across it (`ConfettiBurst`, the palette's
- * `--confetti-*`), the gift tile stamps in with a twist (`.offer-stamp`), a
+ * `--confetti-*`), the mascot's tile stamps in with a twist (`.offer-stamp`), a
  * band of amber light runs through the saving line (`.offer-shine`) and a
  * "Free!" / "−₹50" chip floats up and away (`.offer-rise`). Keyed on the
  * deal's label, so it replays when a bigger deal (or another gift) takes
@@ -45,9 +45,9 @@ export function DealsCard({
               <ConfettiBurst />
             </div>
             <div className="relative flex items-center gap-3.5 px-5 py-4" role="status">
-              <IconTile key={`tile-${celebrate}`} className="offer-stamp bg-success-soft text-success">
-                {deal.off > 0 ? <BadgePercent className="size-5" aria-hidden="true" /> : <Gift className="size-5" aria-hidden="true" />}
-              </IconTile>
+              <span key={`tile-${celebrate}`} className="offer-stamp shrink-0">
+                <MascotClip spot="offer" className="size-14 rounded-2xl" />
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">
                   Offer <span className="text-success">applied</span>

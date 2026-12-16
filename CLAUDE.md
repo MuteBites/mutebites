@@ -376,7 +376,11 @@ Food delivery site for VIT-AP University students.
   `src/lib/mascot/clips.ts`: spots `home` (beside Home's time-of-day line),
   `about` (the About popup's hero strip), `orders-empty` (Orders' empty
   state, `EmptyState mascot=`), `tracking` (the order ticket's step card
-  corner) and `popups` (top of `CelebrationOverlay`). **A tile rotates**
+  corner) and `popups` (top of `CelebrationOverlay`). **Pop-up moments**
+  (16 Dec 2026, `MascotMoment`) have their own pools, never mixed with
+  festivals: `milestone` (`CelebrationOverlay mascot="milestone"`), `offer`
+  (`DealsCard`), `whatsapp` (`ChannelPopover`), `profile`
+  (`FinishProfileNudge`). **A tile rotates**
   (13 Dec 2026, by the owner — one clip looping forever got stale):
   `mascotPlaylist()` is an endless shuffled playlist of the spot's pool —
   each video loops 2–3 times (native `loop`, wraps counted on

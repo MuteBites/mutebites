@@ -26,7 +26,15 @@
  */
 import manifest from "./manifest.json";
 
-export type MascotSpot = "home" | "about" | "orders-empty" | "tracking" | "popups";
+export type MascotSpot = "home" | "about" | "orders-empty" | "tracking" | "popups" | MascotMoment;
+
+/**
+ * Pop-ups with a clip of their own: a milestone unlocked, an offer applied,
+ * the WhatsApp card, the "Finish your profile" nudge. The clip says what
+ * just happened, so festivals are never mixed in here.
+ */
+export type MascotMoment = "milestone" | "offer" | "whatsapp" | "profile";
+const MOMENTS: ReadonlySet<MascotSpot> = new Set<MascotSpot>(["milestone", "offer", "whatsapp", "profile"]);
 
 export type MascotMedia =
   | { key: string; kind: "video"; src: string; poster: string }
@@ -233,7 +241,7 @@ export function mascotPlaylist(
   lastKey: string | null,
   random: Random = Math.random,
 ): MascotPlaylist | null {
-  const live = festivalsOn(now);
+  const live = MOMENTS.has(spot) ? [] : festivalsOn(now);
   const festive = live.flatMap((f) => f.media).filter((m, i, all) => all.findIndex((o) => o.key === m.key) === i);
   const festiveKeys = new Set(festive.map((m) => m.key));
   const everyday = spotPool(spot).filter((m) => !festiveKeys.has(m.key));

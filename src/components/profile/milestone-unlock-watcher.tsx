@@ -67,7 +67,7 @@ export function MilestoneUnlockWatcher({ unlockedCsv }: { unlockedCsv: string })
   const several = milestones.length > 1;
 
   return (
-    <CelebrationOverlay duration={several ? 2600 : 2000} onDone={() => setCelebrating([])}>
+    <CelebrationOverlay mascot="milestone" duration={several ? 2600 : 2000} onDone={() => setCelebrating([])}>
       <div className="flex max-w-48 flex-wrap justify-center gap-2" aria-hidden="true">
         {milestones.map(({ key, Icon }) => (
           <span

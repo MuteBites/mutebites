@@ -3,6 +3,7 @@
 import { Popover } from "@base-ui/react/popover";
 import { useSyncExternalStore, type CSSProperties } from "react";
 import { ArrowRight, BadgePercent, BellRing, CookingPot, Info, MessageCircle, X, type LucideIcon } from "lucide-react";
+import { MascotClip } from "@/components/mascot/mascot-clip";
 import { HeroMotif } from "@/components/theme/hero-motif";
 import { WHATSAPP_GROUP_URL } from "@/lib/support";
 import { cn } from "@/lib/utils";
@@ -52,9 +53,7 @@ export function ChannelPopover() {
             <div className="surface-hero relative h-28 overflow-hidden bg-hero">
               <HeroMotif className="-right-10 -bottom-16 size-40" />
               <div className="channel-rise absolute bottom-4 left-5 flex items-center gap-3" style={rise(0)}>
-                <span className="flex size-13 items-center justify-center rounded-2xl bg-card text-success shadow-raised">
-                  <MessageCircle className="size-7" strokeWidth={2.25} aria-hidden="true" />
-                </span>
+                <MascotClip spot="whatsapp" className="size-20 rounded-[1.25rem] shadow-raised ring-2 ring-hero-foreground/25" />
                 <div>
                   <p className="text-xs font-semibold text-hero-foreground">WhatsApp group</p>
                   <Popover.Title className="font-heading text-title font-bold text-hero-foreground">MuteBites</Popover.Title>

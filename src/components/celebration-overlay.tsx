@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ConfettiBurst } from "@/components/orders/confetti-burst";
 import { HeroMotif } from "@/components/theme/hero-motif";
 import { MascotClip } from "@/components/mascot/mascot-clip";
+import type { MascotSpot } from "@/lib/mascot/clips";
 import { playOrderPlacedSound } from "@/lib/sound/play";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +28,7 @@ export function CelebrationOverlay({
   children,
   duration = 1800,
   confettiOnceKey,
+  mascot = "popups",
   onDone,
 }: {
   /** The moment's content: art, headline, detail, under the mascot clip. Sits on `surface-hero bg-hero`. */
@@ -35,6 +37,8 @@ export function CelebrationOverlay({
   duration?: number;
   /** When set, confetti plays only the first time this localStorage key is seen on this device. */
   confettiOnceKey?: string;
+  /** Which clips the mascot tile plays: the general cheer, or a moment of its own. */
+  mascot?: MascotSpot;
   onDone?: () => void;
 }) {
   const [phase, setPhase] = useState<"in" | "out" | "hidden">("in");
@@ -99,7 +103,7 @@ export function CelebrationOverlay({
       <div className="relative flex flex-col items-center">
         {/* The mascot cheering from its ivory tile (the popups pool, or the
             festival that's on) above the moment's own content. */}
-        <MascotClip spot="popups" className="animate-pop-in mb-5 size-32 rounded-[2rem] shadow-raised ring-4 ring-hero-foreground/20" />
+        <MascotClip spot={mascot} className="animate-pop-in mb-5 size-32 rounded-[2rem] shadow-raised ring-4 ring-hero-foreground/20" />
         {children}
       </div>
       <p className="relative mt-6 text-sm text-hero-foreground/85">Tap to continue</p>
