@@ -112,8 +112,8 @@
     { "key": "islamic-new-year-lantern", "kind": "video", "source": "scene-145.mp4", "spots": [], "festival": "islamic-new-year" },
     { "key": "independence-kite", "kind": "video", "source": "scene-146.mp4", "spots": [], "festival": "independence-day" },
     { "key": "guru-gobind-halwa", "kind": "video", "source": "scene-147.mp4", "spots": [], "festival": "guru-gobind-singh-jayanti" },
-    { "key": "golden-ticket", "kind": "images", "sources": ["scene-148-1.png", "scene-148-2.png"], "spots": ["about", "home", "offer"] },
-    { "key": "biryani-trophy", "kind": "images", "sources": ["scene-149-1.png", "scene-149-2.png"], "spots": ["popups", "about", "milestone"] },
+    { "key": "golden-ticket", "kind": "images", "sources": ["scene-148-1.png", "scene-148-2.png"], "spots": ["about", "home"] },
+    { "key": "biryani-trophy", "kind": "images", "sources": ["scene-149-1.png", "scene-149-2.png"], "spots": ["popups", "about"] },
     { "key": "gate-pickup", "kind": "images", "sources": ["scene-150-1.png", "scene-150-2.png"], "spots": ["tracking", "home"] },
     { "key": "unplugged", "kind": "images", "sources": ["scene-151-2.png"], "spots": ["orders-empty"] },
     { "key": "hola-mohalla-pics", "kind": "images", "sources": ["scene-152-1.png", "scene-152-2.png", "scene-152-3.png"], "spots": [], "festival": "hola-mohalla" },
@@ -127,7 +127,11 @@
     { "key": "childrens-day-pics", "kind": "images", "sources": ["scene-160-1.png", "scene-160-2.png", "scene-160-3.png"], "spots": [], "festival": "childrens-day" },
     { "key": "karthika-pournami-pics", "kind": "images", "sources": ["scene-161-1.png", "scene-161-2.png", "scene-161-3.png"], "spots": [], "festival": "karthika-pournami" },
     { "key": "advent-pics", "kind": "images", "sources": ["scene-162-1.png", "scene-162-2.png", "scene-162-3.png"], "spots": [], "festival": "advent-sunday" },
-    { "key": "whatsapp-hello", "kind": "images", "sources": ["scene-163-1.png", "scene-163-2.png"], "spots": ["whatsapp"] },
-    { "key": "food-profile", "kind": "images", "sources": ["scene-164-1.png", "scene-164-2.png"], "spots": ["profile"] }
+    { "key": "whatsapp-hello", "kind": "images", "sources": ["scene-163-1.png", "scene-163-2.png"], "spots": ["about", "home"] },
+    { "key": "food-profile", "kind": "images", "sources": ["scene-164-1.png", "scene-164-2.png"], "spots": ["about", "home"] },
+    { "key": "offer-ticket", "kind": "video", "source": "scene-165.mp4", "spots": ["offer"] },
+    { "key": "milestone-trophy", "kind": "video", "source": "scene-166.mp4", "spots": ["milestone"] },
+    { "key": "whatsapp-wave", "kind": "video", "source": "scene-167.mp4", "spots": ["whatsapp"] },
+    { "key": "profile-pencil", "kind": "video", "source": "scene-168.mp4", "spots": ["profile"] }
   ]
 }
